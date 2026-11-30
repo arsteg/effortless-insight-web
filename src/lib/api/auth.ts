@@ -105,11 +105,55 @@ export interface DisconnectOAuthRequest {
   password: string
 }
 
+// QR phone verification types
+export interface QrSessionResponse {
+  sessionId: string
+  qrUrl: string
+  qrImage: string  // Base64 data URL
+  expiresIn: number
+}
+
+export interface QrStatusResponse {
+  status: 'Pending' | 'Confirmed' | 'Expired'
+  expiresIn: number
+  confirmedAt?: string
+}
+
+export interface QrConfirmInfoResponse {
+  maskedMobile: string
+  expiresIn: number
+}
+
+export interface QrConfirmResponse {
+  success: boolean
+  message: string
+}
+
+export interface QrVerificationTokenResponse {
+  verificationToken: string
+  expiresIn: number
+}
+
+// Mobile verification settings
+export interface MobileVerificationSettings {
+  smsOtpEnabled: boolean
+  qrEnabled: boolean
+  verificationRequired: boolean
+}
+
 export const authApi = {
   // Registration & verification
   async register(data: RegisterRequest): Promise<RegisterResponse> {
     const response = await apiClient.post<ApiResponse<RegisterResponse>>('/auth/register', data)
     track('signup_completed')
+    return response.data.data
+  },
+
+  // Get mobile verification settings (which methods are enabled)
+  async getVerificationSettings(): Promise<MobileVerificationSettings> {
+    const response = await apiClient.get<ApiResponse<MobileVerificationSettings>>(
+      '/auth/signup/verification-settings'
+    )
     return response.data.data
   },
 
@@ -154,6 +198,47 @@ export const authApi = {
       }
     )
     track('signup_mobile_verified')
+    return response.data.data
+  },
+
+  // QR-based phone verification (alternative to SMS OTP)
+  async createQrSession(mobile: string): Promise<QrSessionResponse> {
+    const response = await apiClient.post<ApiResponse<QrSessionResponse>>(
+      '/auth/signup/qr/create',
+      { mobile }
+    )
+    track('signup_qr_created')
+    return response.data.data
+  },
+
+  async getQrStatus(sessionId: string): Promise<QrStatusResponse> {
+    const response = await apiClient.get<ApiResponse<QrStatusResponse>>(
+      `/auth/signup/qr/status/${sessionId}`
+    )
+    return response.data.data
+  },
+
+  async getQrConfirmInfo(token: string): Promise<QrConfirmInfoResponse> {
+    const response = await apiClient.get<ApiResponse<QrConfirmInfoResponse>>(
+      '/auth/signup/qr/info',
+      { params: { token } }
+    )
+    return response.data.data
+  },
+
+  async confirmQr(token: string): Promise<QrConfirmResponse> {
+    const response = await apiClient.post<ApiResponse<QrConfirmResponse>>(
+      '/auth/signup/qr/confirm',
+      { token }
+    )
+    return response.data.data
+  },
+
+  async getQrVerificationToken(sessionId: string): Promise<QrVerificationTokenResponse> {
+    const response = await apiClient.post<ApiResponse<QrVerificationTokenResponse>>(
+      `/auth/signup/qr/token/${sessionId}`
+    )
+    track('signup_qr_verified')
     return response.data.data
   },
 

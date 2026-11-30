@@ -5,10 +5,10 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { AlertCircle, Eye, EyeOff, Loader2, CheckCircle2, ShieldCheck } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, Loader2, CheckCircle2, ShieldCheck, QrCode, Smartphone, X } from 'lucide-react'
 
 import { registerSchema, type RegisterFormData } from '@/lib/validations/auth'
-import { authApi } from '@/lib/api'
+import { authApi, type MobileVerificationSettings } from '@/lib/api'
 import { getDeviceMetadata, storeUtmParams, getStoredUtmParams } from '@/lib/device-metadata'
 import type { ApiError } from '@/types'
 import { useToast } from '@/hooks/use-toast'
@@ -86,6 +86,18 @@ function RegisterForm() {
   // The mobile number the current OTP flow is bound to
   const otpMobileRef = useRef<string | null>(null)
 
+  // QR-based verification state (alternative to SMS OTP)
+  const [verificationMethod, setVerificationMethod] = useState<'otp' | 'qr'>('otp')
+  const [qrSessionId, setQrSessionId] = useState<string | null>(null)
+  const [qrImage, setQrImage] = useState<string | null>(null)
+  const [qrLoading, setQrLoading] = useState(false)
+  const [qrCountdown, setQrCountdown] = useState(0)
+  const qrPollingRef = useRef<NodeJS.Timeout | null>(null)
+
+  // Verification settings from server config
+  const [verificationSettings, setVerificationSettings] = useState<MobileVerificationSettings | null>(null)
+  const [settingsLoading, setSettingsLoading] = useState(true)
+
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -106,9 +118,37 @@ function RegisterForm() {
     storeUtmParams()
   }, [])
 
+  // Fetch verification settings on mount
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        const settings = await authApi.getVerificationSettings()
+        setVerificationSettings(settings)
+        // Set default verification method based on what's enabled
+        if (settings.qrEnabled && !settings.smsOtpEnabled) {
+          setVerificationMethod('qr')
+        } else if (settings.smsOtpEnabled && !settings.qrEnabled) {
+          setVerificationMethod('otp')
+        }
+        // If neither is enabled but verification is not required, mark as verified
+        if (!settings.verificationRequired) {
+          setOtpState('verified')
+        }
+      } catch (error) {
+        console.error('Failed to fetch verification settings:', error)
+        // Default to both enabled if settings fetch fails
+        setVerificationSettings({ smsOtpEnabled: true, qrEnabled: true, verificationRequired: true })
+      } finally {
+        setSettingsLoading(false)
+      }
+    }
+    fetchSettings()
+  }, [])
+
   // Reset verification if the user edits the mobile number after sending/verifying
   useEffect(() => {
-    if (otpState !== 'idle' && watchedMobile !== otpMobileRef.current) {
+    const hasActiveVerification = otpState !== 'idle' || qrSessionId !== null
+    if (hasActiveVerification && watchedMobile !== otpMobileRef.current) {
       setOtpState('idle')
       setOtpValue('')
       setOtpError(null)
@@ -116,8 +156,16 @@ function RegisterForm() {
       setResendIn(0)
       setVerificationToken(null)
       otpMobileRef.current = null
+      // Also reset QR flow
+      if (qrPollingRef.current) {
+        clearInterval(qrPollingRef.current)
+        qrPollingRef.current = null
+      }
+      setQrSessionId(null)
+      setQrImage(null)
+      setQrCountdown(0)
     }
-  }, [watchedMobile, otpState])
+  }, [watchedMobile, otpState, qrSessionId])
 
   // Resend cooldown countdown
   useEffect(() => {
@@ -132,6 +180,108 @@ function RegisterForm() {
     setResendIn(0)
     setVerificationToken(null)
     otpMobileRef.current = null
+  }
+
+  const resetQrFlow = () => {
+    if (qrPollingRef.current) {
+      clearInterval(qrPollingRef.current)
+      qrPollingRef.current = null
+    }
+    setQrSessionId(null)
+    setQrImage(null)
+    setQrCountdown(0)
+  }
+
+  const resetAllVerification = () => {
+    resetOtpFlow()
+    resetQrFlow()
+  }
+
+  // QR countdown timer
+  useEffect(() => {
+    if (qrCountdown <= 0 || !qrImage) return
+    const t = setTimeout(() => setQrCountdown((c) => c - 1), 1000)
+    return () => clearTimeout(t)
+  }, [qrCountdown, qrImage])
+
+  // Derive QR expired state (avoid setState in effect)
+  const isQrExpired = qrCountdown === 0 && qrImage !== null
+
+  // Cleanup QR polling on unmount
+  useEffect(() => {
+    return () => {
+      if (qrPollingRef.current) {
+        clearInterval(qrPollingRef.current)
+      }
+    }
+  }, [])
+
+  const handleShowQr = async () => {
+    setOtpError(null)
+    setOtpInfo(null)
+    const valid = await form.trigger('mobile')
+    if (!valid) return
+
+    const mobile = form.getValues('mobile')
+    setQrLoading(true)
+    try {
+      const result = await authApi.createQrSession(mobile)
+      otpMobileRef.current = mobile
+      setQrSessionId(result.sessionId)
+      setQrImage(result.qrImage)
+      setQrCountdown(result.expiresIn)
+      setVerificationMethod('qr')
+
+      // Start polling for confirmation
+      qrPollingRef.current = setInterval(async () => {
+        try {
+          const status = await authApi.getQrStatus(result.sessionId)
+          if (status.status === 'Confirmed') {
+            if (qrPollingRef.current) {
+              clearInterval(qrPollingRef.current)
+              qrPollingRef.current = null
+            }
+            // Get the verification token
+            const tokenResult = await authApi.getQrVerificationToken(result.sessionId)
+            setVerificationToken(tokenResult.verificationToken)
+            setOtpState('verified')
+            resetQrFlow()
+          } else if (status.status === 'Expired') {
+            if (qrPollingRef.current) {
+              clearInterval(qrPollingRef.current)
+              qrPollingRef.current = null
+            }
+            resetQrFlow()
+            setOtpError('QR code expired. Please generate a new one.')
+          }
+        } catch {
+          // Polling error, continue polling
+        }
+      }, 2000) // Poll every 2 seconds
+    } catch (error: unknown) {
+      const apiError =
+        error && typeof error === 'object' && 'code' in error ? (error as ApiError) : null
+      if (apiError?.code === 'QR_CONFIRMATION_DISABLED') {
+        setOtpError('QR verification is not available. Please use SMS OTP.')
+        setVerificationMethod('otp')
+      } else if (apiError?.code === 'RATE_LIMIT_EXCEEDED') {
+        setOtpError(apiError.message || 'Too many requests. Please try again later.')
+      } else {
+        setOtpError(apiError?.message || 'Could not generate QR code. Please try again.')
+      }
+    } finally {
+      setQrLoading(false)
+    }
+  }
+
+  const handleSwitchToOtp = () => {
+    resetQrFlow()
+    setVerificationMethod('otp')
+  }
+
+  const handleSwitchToQr = () => {
+    resetOtpFlow()
+    setVerificationMethod('qr')
   }
 
   const handleSendOtp = async () => {
@@ -257,7 +407,9 @@ function RegisterForm() {
   }
 
   const onSubmit = async (data: RegisterFormData) => {
-    if (otpState !== 'verified' || !verificationToken) {
+    // Only require verification if the server config says so
+    const verificationRequired = verificationSettings?.verificationRequired ?? true
+    if (verificationRequired && (otpState !== 'verified' || !verificationToken)) {
       form.setError('mobile', {
         type: 'manual',
         message: 'Please verify your mobile number with OTP before creating your account.',
@@ -279,7 +431,8 @@ function RegisterForm() {
         password: data.password,
         mobile: data.mobile,
         acceptTerms: data.acceptTerms,
-        mobileVerificationToken: verificationToken,
+        // Only include verification token if verification was required
+        mobileVerificationToken: verificationRequired ? verificationToken : undefined,
         isCA: data.isCA,
         deviceInfo,
         ...utmParams,
@@ -430,22 +583,24 @@ function RegisterForm() {
                         />
                       </div>
                     </FormControl>
-                    {otpState !== 'verified' && (
+                    {/* Show Verify button only if verification is required and at least one method is enabled */}
+                    {otpState !== 'verified' && !qrImage && verificationSettings?.verificationRequired &&
+                     (verificationSettings?.smsOtpEnabled || verificationSettings?.qrEnabled) && (
                       <Button
                         type="button"
                         variant="outline"
                         className="shrink-0"
-                        onClick={handleSendOtp}
-                        disabled={isLoading || otpSending || resendIn > 0}
+                        onClick={verificationMethod === 'otp' ? handleSendOtp : handleShowQr}
+                        disabled={isLoading || otpSending || qrLoading || resendIn > 0 || settingsLoading}
                       >
-                        {otpSending ? (
+                        {otpSending || qrLoading ? (
                           <Loader2 className="h-4 w-4 animate-spin" />
                         ) : resendIn > 0 ? (
                           `Resend in ${resendIn}s`
                         ) : otpState === 'sent' ? (
                           'Resend OTP'
                         ) : (
-                          'Send OTP'
+                          'Verify'
                         )}
                       </Button>
                     )}
@@ -453,11 +608,19 @@ function RegisterForm() {
                   {otpState === 'verified' ? (
                     <p className="flex items-center gap-1.5 text-sm font-medium text-mint-600">
                       <ShieldCheck className="h-4 w-4" />
-                      Mobile number verified
+                      {verificationSettings?.verificationRequired ? 'Mobile number verified' : 'Mobile verification not required'}
                     </p>
-                  ) : (
+                  ) : !qrImage && verificationSettings?.verificationRequired && (
                     <FormDescription>
-                      We&apos;ll send an OTP to verify your number
+                      {verificationSettings?.smsOtpEnabled && verificationSettings?.qrEnabled ? (
+                        <>We&apos;ll verify your number via {verificationMethod === 'otp' ? 'SMS OTP' : 'QR code scan'}</>
+                      ) : verificationSettings?.qrEnabled ? (
+                        <>We&apos;ll verify your number via QR code scan</>
+                      ) : verificationSettings?.smsOtpEnabled ? (
+                        <>We&apos;ll verify your number via SMS OTP</>
+                      ) : (
+                        <span className="text-destructive">No verification method available</span>
+                      )}
                     </FormDescription>
                   )}
                   <FormMessage />
@@ -465,8 +628,9 @@ function RegisterForm() {
               )}
             />
 
-            {otpState === 'sent' && (
-              <div className="space-y-2 rounded-md border bg-muted/40 p-3">
+            {/* OTP verification section */}
+            {otpState === 'sent' && verificationMethod === 'otp' && (
+              <div className="space-y-3 rounded-md border bg-muted/40 p-3">
                 {otpInfo && (
                   <p className="text-sm text-muted-foreground">{otpInfo}</p>
                 )}
@@ -502,9 +666,127 @@ function RegisterForm() {
                 {otpError && (
                   <p className="text-sm font-medium text-destructive">{otpError}</p>
                 )}
+                {/* Only show QR switch option if QR is enabled */}
+                {verificationSettings?.qrEnabled && (
+                  <button
+                    type="button"
+                    className="text-xs text-muted-foreground hover:text-foreground underline"
+                    onClick={handleSwitchToQr}
+                  >
+                    Can&apos;t receive SMS? Use QR code instead
+                  </button>
+                )}
               </div>
             )}
-            {otpState !== 'sent' && otpError && (
+
+            {/* QR code verification section */}
+            {qrImage && otpState !== 'verified' && !isQrExpired && (
+              <div className="space-y-3 rounded-md border bg-muted/40 p-4">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm font-medium">Scan with your phone</p>
+                  {/* Only show close/switch button if SMS OTP is enabled */}
+                  {verificationSettings?.smsOtpEnabled && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-6 w-6"
+                      onClick={handleSwitchToOtp}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  )}
+                </div>
+                <div className="flex justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={qrImage}
+                    alt="QR Code for phone verification"
+                    className="h-40 w-40 rounded-md"
+                  />
+                </div>
+                <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                  <Smartphone className="h-4 w-4" />
+                  <span>Scan and tap &quot;Confirm&quot; on your phone</span>
+                </div>
+                <p className="text-center text-xs text-muted-foreground">
+                  Expires in {Math.floor(qrCountdown / 60)}:{(qrCountdown % 60).toString().padStart(2, '0')}
+                </p>
+                {otpError && (
+                  <p className="text-sm font-medium text-destructive text-center">{otpError}</p>
+                )}
+                {/* Only show SMS switch option if SMS OTP is enabled */}
+                {verificationSettings?.smsOtpEnabled && (
+                  <button
+                    type="button"
+                    className="w-full text-xs text-muted-foreground hover:text-foreground underline"
+                    onClick={handleSwitchToOtp}
+                  >
+                    Prefer SMS? Use OTP instead
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* QR expired state */}
+            {isQrExpired && otpState !== 'verified' && (
+              <div className="space-y-3 rounded-md border border-destructive/50 bg-destructive/5 p-4">
+                <p className="text-sm font-medium text-destructive text-center">
+                  QR code expired. Please generate a new one.
+                </p>
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="flex-1"
+                    onClick={handleShowQr}
+                    disabled={qrLoading}
+                  >
+                    {qrLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      'Generate new QR'
+                    )}
+                  </Button>
+                  {/* Only show SMS option if SMS OTP is enabled */}
+                  {verificationSettings?.smsOtpEnabled && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={handleSwitchToOtp}
+                    >
+                      Use SMS
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Verification method toggle when idle - only show when BOTH methods are enabled */}
+            {otpState === 'idle' && !qrImage && !isQrExpired &&
+             verificationSettings?.smsOtpEnabled && verificationSettings?.qrEnabled && (
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1.5"
+                  onClick={() => setVerificationMethod(verificationMethod === 'otp' ? 'qr' : 'otp')}
+                >
+                  {verificationMethod === 'otp' ? (
+                    <>
+                      <QrCode className="h-3.5 w-3.5" />
+                      Use QR code instead of SMS
+                    </>
+                  ) : (
+                    <>
+                      <Smartphone className="h-3.5 w-3.5" />
+                      Use SMS OTP instead
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+
+            {otpState !== 'sent' && !qrImage && otpError && (
               <p className="text-sm font-medium text-destructive">{otpError}</p>
             )}
 
@@ -662,14 +944,16 @@ function RegisterForm() {
             <Button
               type="submit"
               className="w-full"
-              disabled={isLoading || otpState !== 'verified'}
+              disabled={isLoading || settingsLoading || (verificationSettings?.verificationRequired && otpState !== 'verified')}
             >
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   Creating account...
                 </>
-              ) : otpState !== 'verified' ? (
+              ) : settingsLoading ? (
+                'Loading...'
+              ) : verificationSettings?.verificationRequired && otpState !== 'verified' ? (
                 'Verify mobile to continue'
               ) : (
                 'Create account'
