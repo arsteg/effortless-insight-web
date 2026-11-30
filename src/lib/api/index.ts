@@ -1,5 +1,5 @@
 export { apiClient, getAccessToken, getRefreshToken, setTokens, clearTokens } from './client'
-export { authApi } from './auth'
+export { authApi, type MobileVerificationSettings } from './auth'
 export { organizationsApi } from './organizations'
 export { noticesApi } from './notices'
 export { commentsApi } from './comments'
