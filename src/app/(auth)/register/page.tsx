@@ -432,7 +432,7 @@ function RegisterForm() {
         mobile: data.mobile,
         acceptTerms: data.acceptTerms,
         // Only include verification token if verification was required
-        mobileVerificationToken: verificationRequired ? verificationToken : undefined,
+        mobileVerificationToken: verificationRequired ? (verificationToken ?? undefined) : undefined,
         isCA: data.isCA,
         deviceInfo,
         ...utmParams,
