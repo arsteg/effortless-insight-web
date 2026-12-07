@@ -550,7 +550,12 @@ function RegisterForm() {
               name="mobile"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Mobile Number</FormLabel>
+                  <FormLabel>
+                    Mobile Number
+                    {!verificationSettings?.verificationRequired && (
+                      <span className="ml-1 text-muted-foreground font-normal">(Optional)</span>
+                    )}
+                  </FormLabel>
                   <div className="flex gap-2">
                     <FormControl>
                       <div className="relative flex-1">
@@ -605,12 +610,13 @@ function RegisterForm() {
                       </Button>
                     )}
                   </div>
-                  {otpState === 'verified' ? (
+                  {verificationSettings?.verificationRequired && otpState === 'verified' && (
                     <p className="flex items-center gap-1.5 text-sm font-medium text-mint-600">
                       <ShieldCheck className="h-4 w-4" />
-                      {verificationSettings?.verificationRequired ? 'Mobile number verified' : 'Mobile verification not required'}
+                      Mobile number verified
                     </p>
-                  ) : !qrImage && verificationSettings?.verificationRequired && (
+                  )}
+                  {verificationSettings?.verificationRequired && otpState !== 'verified' && !qrImage && (
                     <FormDescription>
                       {verificationSettings?.smsOtpEnabled && verificationSettings?.qrEnabled ? (
                         <>We&apos;ll verify your number via {verificationMethod === 'otp' ? 'SMS OTP' : 'QR code scan'}</>
@@ -762,8 +768,8 @@ function RegisterForm() {
               </div>
             )}
 
-            {/* Verification method toggle when idle - only show when BOTH methods are enabled */}
-            {otpState === 'idle' && !qrImage && !isQrExpired &&
+            {/* Verification method toggle when idle - only show when verification is required AND BOTH methods are enabled */}
+            {verificationSettings?.verificationRequired && otpState === 'idle' && !qrImage && !isQrExpired &&
              verificationSettings?.smsOtpEnabled && verificationSettings?.qrEnabled && (
               <div className="flex justify-center">
                 <button
