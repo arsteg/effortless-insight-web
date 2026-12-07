@@ -223,6 +223,7 @@ function RegisterForm() {
     if (!valid) return
 
     const mobile = form.getValues('mobile')
+    if (!mobile) return
     setQrLoading(true)
     try {
       const result = await authApi.createQrSession(mobile)
@@ -291,6 +292,7 @@ function RegisterForm() {
     if (!valid) return
 
     const mobile = form.getValues('mobile')
+    if (!mobile) return
     setOtpSending(true)
     try {
       const result = await authApi.requestSignupOtp(mobile)
