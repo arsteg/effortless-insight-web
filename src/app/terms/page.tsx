@@ -15,7 +15,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      updated="11 August 2026"
+      updated="9 December 2026"
       intro="These terms govern your use of EffortlessInsight. By creating an account you agree to them. They are written to be read — if anything is unclear, ask us before you agree."
       sections={[
         {
@@ -37,6 +37,13 @@ export default function TermsPage() {
           ],
         },
         {
+          heading: 'Who can use EffortlessInsight',
+          paragraphs: [
+            'EffortlessInsight is offered only to businesses, firms and tax professionals — GST-registered businesses, Chartered Accountant firms and finance teams. It is not offered to consumers.',
+            'By creating an account or purchasing a plan, you confirm that you are acting on behalf of a business or professional firm, and that you are authorized to bind that business to these terms. In these terms, "you" means that business together with the team members it authorizes to use its account.',
+          ],
+        },
+        {
           heading: 'Your account',
           paragraphs: [
             'You must provide accurate registration information and keep your credentials secure. You are responsible for activity under your account and for ensuring your team members use the service within these terms. You must be authorized to connect any GSTIN you connect.',
@@ -51,7 +58,7 @@ export default function TermsPage() {
         {
           heading: 'Subscriptions and billing',
           paragraphs: [
-            'Paid plans are billed in advance, monthly or annually, through our payment provider. The free trial requires no payment method and converts only if you choose a paid plan. Plan limits (notices per month, users, features) are stated on the pricing page. You can cancel anytime; see the Refund Policy for what happens next.',
+            'Plans are purchased by the organization directly from us and are billed in advance, monthly or annually, through our payment provider. Purchases require the organization\'s name and GSTIN, and we issue a GST tax invoice to the organization. All paid plans include access for multiple team members. Plans cannot be purchased in our iOS app. The free trial requires no payment method and converts only if you choose a paid plan. Plan limits (notices per month, users, features) are stated on the pricing page. You can cancel anytime; see the Refund Policy for what happens next.',
           ],
         },
         {
