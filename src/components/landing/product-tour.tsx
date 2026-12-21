@@ -500,7 +500,7 @@ const tabs = [
     icon: Smartphone,
     label: 'Mobile',
     outcome: 'The whole platform in your pocket',
-    body: 'Review notices, chase deadlines and approve draft replies from anywhere — the factory floor included. Live on Google Play today; iOS coming soon.',
+    body: 'Review notices, chase deadlines and approve draft replies from anywhere — the factory floor included. Available now on Google Play and the App Store.',
     facts: [
       'Scan paper notices with your camera — straight into AI analysis',
       'Push notifications for deadlines, assignments and high-risk alerts',

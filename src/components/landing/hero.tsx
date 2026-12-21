@@ -95,16 +95,19 @@ export function Hero() {
                     <span className="block text-lg font-semibold leading-tight">Google Play</span>
                   </span>
                 </a>
-                <div
-                  className="inline-flex min-h-14 items-center gap-3 rounded-xl border border-gray-200 bg-white/70 px-5 py-2.5 text-gray-500"
-                  aria-label="iOS app coming soon on the App Store"
+                <a
+                  href="https://apps.apple.com/in/app/effortlessinsight/id6819149534"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download EffortlessInsight for iPhone on the App Store (opens in a new tab)"
+                  className="inline-flex min-h-14 items-center gap-3 rounded-xl bg-gray-950 px-5 py-2.5 text-white transition-colors hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2"
                 >
                   <Smartphone className="h-6 w-6" aria-hidden="true" />
                   <span>
-                    <span className="block text-[10px] font-medium uppercase tracking-wider">iOS · Coming soon</span>
+                    <span className="block text-[10px] font-medium uppercase tracking-wider">Download on the</span>
                     <span className="block text-lg font-semibold leading-tight">App Store</span>
                   </span>
-                </div>
+                </a>
               </div>
             </div>
 
