@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 import { COMPANY } from '@/lib/company'
+import { SectionHeader } from './section-header'
 
 /**
  * Two-track FAQ: the questions that block signups, then the operational and
@@ -27,6 +28,10 @@ const gettingStarted = [
   {
     q: 'My CA already handles notices. Why do I need this?',
     a: 'Your CA still handles them — faster. You both see the same notice, the same deadline, and a drafted reply on day one, instead of forwarding PDFs over WhatsApp and hoping nothing slips. There is a dedicated CA role with the right access levels.',
+  },
+  {
+    q: 'Can I use EffortlessInsight from my own AI assistant?',
+    a: 'Yes, and you can stop uploading the same PDFs to it. Connect your assistant to your EffortlessInsight account once, then ask about your notices, their analysis and your deadlines. The assistant signs in as you, so it sees only what your account and role can see. The steps are in the "Connect your assistant" section on this page.',
   },
   {
     q: 'How often are notices synchronized?',
@@ -63,20 +68,17 @@ const securityOps = [
 
 function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="space-y-3">
+    <div className="border-b border-line">
       {items.map((faq) => (
-        <details
-          key={faq.q}
-          className="group rounded-xl border border-gray-200 bg-white px-6 py-1 open:pb-5"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
+        <details key={faq.q} className="group border-t border-line">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left text-[1.0625rem] font-semibold text-ink transition-colors hover:text-primary-700 [&::-webkit-details-marker]:hidden">
             {faq.q}
             <ChevronDown
-              className="h-5 w-5 flex-shrink-0 text-gray-400 transition-transform group-open:rotate-180"
+              className="mt-1 h-5 w-5 flex-shrink-0 text-ink-faint transition-transform duration-200 group-open:rotate-180"
               aria-hidden
             />
           </summary>
-          <p className="leading-relaxed text-gray-600">{faq.a}</p>
+          <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-ink-muted">{faq.a}</p>
         </details>
       ))}
     </div>
@@ -85,40 +87,33 @@ function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 export function FaqSection() {
   return (
-    <section id="faq" className="scroll-mt-header bg-gray-50 py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-primary-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700 shadow-sm">
-            FAQ
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            Questions worth asking before you connect a GSTIN
-          </h2>
-        </div>
-
-        <div className="mx-auto mt-10 grid max-w-6xl gap-10 lg:grid-cols-2">
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-400">
-              Getting started
-            </h3>
-            <FaqList items={gettingStarted} />
-          </div>
-          <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-400">
-              Security &amp; operations
-            </h3>
-            <FaqList items={securityOps} />
-            <p className="mt-6 text-sm text-gray-500">
-              Something we haven&apos;t covered? Raise a ticket from the Support
-              section inside the app, or write to{' '}
+    <section id="faq" className="lp-section bg-white">
+      <div className="lp-container">
+        <div className="grid gap-12 lg:grid-cols-[340px_1fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHeader eyebrow="FAQ" title="Questions worth asking before you connect a GSTIN" />
+            <p className="mt-6 text-[15px] leading-relaxed text-ink-muted">
+              Something we haven&apos;t covered? Raise a ticket from the Support section inside the app, or write
+              to{' '}
               <a
                 href={`mailto:${COMPANY.email}`}
-                className="font-medium text-primary-600 underline-offset-2 hover:underline"
+                className="font-semibold text-primary-700 underline-offset-4 hover:underline"
               >
                 {COMPANY.email}
               </a>
               .
             </p>
+          </div>
+
+          <div className="space-y-14">
+            <div>
+              <h3 className="lp-label mb-4">Getting started</h3>
+              <FaqList items={gettingStarted} />
+            </div>
+            <div>
+              <h3 className="lp-label mb-4">Security &amp; operations</h3>
+              <FaqList items={securityOps} />
+            </div>
           </div>
         </div>
       </div>

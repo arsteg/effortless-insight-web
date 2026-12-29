@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, FileText, Gauge, ListChecks, FolderOpen, Scale } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { SectionHeader } from './section-header'
 
 const steps = [
   {
@@ -46,92 +46,80 @@ const outputs = [
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="scroll-mt-header bg-white py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700">
-            How it works
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            Set it up before your chai gets cold
-          </h2>
-        </div>
+    <section id="how-it-works" className="lp-section bg-white">
+      <div className="lp-container">
+        <SectionHeader
+          eyebrow="How it works"
+          title="Set it up before your chai gets cold"
+          lead="Three steps, and only the first one needs you."
+        />
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
-          {steps.map((step) => (
-            <div
-              key={step.number}
-              className="relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-elevated"
-            >
-              <span
-                aria-hidden
-                className="absolute -right-4 -top-6 text-[5.5rem] font-extrabold leading-none text-primary-50"
-              >
-                {step.number}
-              </span>
-              <span className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl bg-azure-50 text-sm font-bold text-azure-700 ring-1 ring-inset ring-azure-100">
-                {step.number}
-              </span>
-              <h3 className="relative mt-4 text-lg font-semibold text-gray-950">{step.title}</h3>
-              <p className="relative mt-2 leading-relaxed text-gray-600">{step.body}</p>
-              <p className="relative mt-4 inline-block rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700">
+        {/* Three steps on one line */}
+        <ol className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-0">
+          {steps.map((step, i) => (
+            <li key={step.number} className="relative md:pr-10">
+              <div className="flex items-center">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-ink font-mono text-sm text-white">
+                  {step.number}
+                </span>
+                {i < steps.length - 1 && <span aria-hidden className="ml-4 hidden h-px flex-1 bg-line md:block" />}
+              </div>
+              <h3 className="lp-h3 mt-6">{step.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{step.body}</p>
+              <p className="mt-4 inline-flex rounded-full bg-paper px-3 py-1 font-mono text-xs text-ink-soft ring-1 ring-inset ring-line">
                 {step.time}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
 
         {/* What you get from every analysis */}
-        <div className="mx-auto mt-10 max-w-5xl">
-          <p className="text-center text-sm font-semibold text-gray-900">
-            Every analyzed notice comes back with
-          </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-16 rounded-3xl border border-line bg-paper md:mt-20">
+          <p className="lp-label px-7 pt-7 sm:px-10">Every analyzed notice comes back with</p>
+          <dl className="mt-6 grid border-t border-line sm:grid-cols-2 lg:grid-cols-5">
             {outputs.map((o) => (
-              <div key={o.label} className="rounded-2xl border border-gray-200 bg-white p-5 text-center">
-                <o.icon className="mx-auto h-5 w-5 text-primary-600" aria-hidden />
-                <p className="mt-2.5 text-sm font-semibold text-gray-900">{o.label}</p>
-                <p className="mt-1 text-xs text-gray-500">{o.sub}</p>
+              <div
+                key={o.label}
+                className="border-b border-line px-7 py-6 last:border-b-0 sm:px-10 lg:border-b-0 lg:border-r lg:px-6 lg:last:border-r-0"
+              >
+                <o.icon className="h-5 w-5 text-primary-600" aria-hidden />
+                <dt className="mt-4 font-semibold text-ink">{o.label}</dt>
+                <dd className="mt-1 text-sm text-ink-muted">{o.sub}</dd>
               </div>
             ))}
-          </div>
+          </dl>
+
+          {/* Depth on demand: the analysis, stage by stage */}
+          <details className="group border-t border-line">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-7 py-5 text-[15px] font-semibold text-ink transition-colors hover:text-primary-700 sm:px-10 [&::-webkit-details-marker]:hidden">
+              What actually happens during the analysis?
+              <ChevronDown className="h-5 w-5 flex-shrink-0 text-ink-faint transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <div className="px-7 pb-8 sm:px-10">
+              <ol className="grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+                {pipeline.map((p, i) => (
+                  <li key={p.stage} className="flex gap-4">
+                    <span className="font-mono text-xs leading-6 text-primary-700">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <p className="font-semibold text-ink">{p.stage}</p>
+                      <p className="mt-0.5 text-sm leading-relaxed text-ink-muted">{p.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-7 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                All of it automatic, from portal to plain English, with a verification pass so the analysis
+                sticks to what the notice actually says.
+              </p>
+            </div>
+          </details>
         </div>
 
-        {/* Level 2: the sixty-second pipeline */}
-        <details className="group mx-auto mt-10 max-w-3xl rounded-2xl border border-gray-200 bg-white [&_svg.chevron]:open:rotate-180">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
-            What actually happens during the analysis?
-            <ChevronDown className="chevron h-5 w-5 flex-shrink-0 text-gray-400 transition-transform" aria-hidden />
-          </summary>
-          <div className="border-t border-gray-100 px-6 py-5">
-            <ol className="space-y-3">
-              {pipeline.map((p, i) => (
-                <li key={p.stage} className="flex items-start gap-4">
-                  <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary-50 text-xs font-bold text-primary-700">
-                    {i + 1}
-                  </span>
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-gray-900">{p.stage}</p>
-                    <p className="text-sm text-gray-600">{p.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-4 border-t border-gray-100 pt-4 text-sm font-medium text-gray-700">
-              All of it automatic, from portal to plain English — with a
-              verification pass so the analysis sticks to what the notice
-              actually says.
-            </p>
-          </div>
-        </details>
-
-        <div className="mt-12 text-center">
-          <Button size="lg" asChild className="px-8 py-6 text-base">
-            <Link href="/register">
-              Connect your first GSTIN free
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+        <div className="mt-10">
+          <Link href="/register" className="lp-btn lp-btn-primary group">
+            Connect your first GSTIN free
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </Link>
         </div>
       </div>
     </section>

@@ -1,55 +1,78 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ArrowRight, Play, Smartphone } from 'lucide-react'
 
 export function CTASection() {
   return (
-    <section className="bg-white py-16 md:py-24">
-      <div className="container mx-auto px-4">
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2rem] bg-gray-950 px-8 py-16 text-center shadow-premium ring-1 ring-gray-900/10 md:px-16 md:py-20">
-          {/* Single restrained glow + hairline grid texture */}
+    <section className="bg-white pb-20 md:pb-28">
+      <div className="lp-container">
+        <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-center sm:px-12 md:py-24">
+          {/* One restrained glow and a faded dot grid */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-28 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-primary-500/15 blur-3xl"
+            className="pointer-events-none absolute left-1/2 top-[-60%] h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-azure-500/30 blur-[130px]"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.09)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,black,transparent)]"
           />
-          <p className="eyebrow relative justify-center text-primary-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary-400" aria-hidden />
-            Get started
-          </p>
-          <h2 className="relative mt-4 font-display text-3xl font-bold tracking-tightest text-white md:text-[2.75rem] md:leading-[1.1]">
-            The next notice doesn&apos;t have to be scary.
-          </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-lg leading-relaxed text-gray-400">
-            Connect a GSTIN in two minutes. If a notice is already waiting on
-            the portal, you&apos;ll understand it before your trial is an hour old.
-          </p>
-          <div className="relative mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button
-              size="lg"
-              asChild
-              className="group h-12 bg-white px-8 text-base font-semibold text-gray-950 shadow-lg transition-all hover:bg-gray-100 hover:shadow-elevated"
-            >
-              <Link href="/register">
+
+          <div className="relative mx-auto max-w-3xl">
+            <p className="lp-eyebrow lp-eyebrow-dark">Get started</p>
+            <h2 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+              The next notice doesn&apos;t have to be scary.
+            </h2>
+            <p className="lp-lead mx-auto mt-6 max-w-xl text-slate-300">
+              Connect a GSTIN in two minutes. If a notice is already waiting on the portal, you&apos;ll
+              understand it before your trial is an hour old.
+            </p>
+
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href="/register" className="lp-btn lp-btn-light group w-full sm:w-auto">
                 Start free 14-day trial
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="ghost"
-              asChild
-              className="h-12 px-6 text-base text-gray-300 hover:bg-white/10 hover:text-white"
-            >
-              <Link href="/contact">Talk to sales</Link>
-            </Button>
+              <Link href="/contact" className="lp-btn lp-btn-outline-dark w-full sm:w-auto">
+                Talk to sales
+              </Link>
+            </div>
+
+            <p className="mt-6 text-sm text-slate-400">
+              No credit card · Paid plans from ₹25/week · No password storage · Data hosted in India
+            </p>
+
+            {/* Mobile apps */}
+            <div className="mt-10 flex flex-col items-center gap-4 border-t border-white/10 pt-8 sm:flex-row sm:justify-center">
+              <p className="text-sm text-slate-300">Also on your phone</p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.arsteg.effortlessinsightapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download EffortlessInsight for Android on Google Play (opens in a new tab)"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-white transition-colors hover:border-white/35 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure-300"
+                >
+                  <Play className="h-5 w-5" fill="currentColor" aria-hidden />
+                  <span className="text-left">
+                    <span className="block text-[10px] uppercase tracking-wider text-slate-300">Get it on</span>
+                    <span className="block text-sm font-semibold leading-tight">Google Play</span>
+                  </span>
+                </a>
+                <a
+                  href="https://apps.apple.com/in/app/effortlessinsight/id6819149534"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download EffortlessInsight for iPhone on the App Store (opens in a new tab)"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-white transition-colors hover:border-white/35 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure-300"
+                >
+                  <Smartphone className="h-5 w-5" aria-hidden />
+                  <span className="text-left">
+                    <span className="block text-[10px] uppercase tracking-wider text-slate-300">Download on the</span>
+                    <span className="block text-sm font-semibold leading-tight">App Store</span>
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
-          <p className="relative mt-6 text-sm text-gray-500">
-            No credit card · Paid plans from ₹25/week · No password storage · Data hosted in India
-          </p>
         </div>
       </div>
     </section>

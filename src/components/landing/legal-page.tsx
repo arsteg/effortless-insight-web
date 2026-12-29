@@ -1,3 +1,4 @@
+import { landingFonts } from './fonts'
 import { LandingHeader } from './landing-header'
 import { LandingFooter } from './landing-footer'
 import { COMPANY } from '@/lib/company'
@@ -24,9 +25,9 @@ export function LegalPage({
   sections: LegalSection[]
 }) {
   return (
-    <main className="min-h-screen bg-white">
+    <main className={`${landingFonts} min-h-screen bg-white`}>
       <LandingHeader />
-      <article className="container mx-auto px-4 pt-28 pb-16 md:pt-36 md:pb-24">
+      <article className="container mx-auto px-4 pt-36 pb-16 md:pt-44 md:pb-24">
         <div className="mx-auto max-w-3xl">
           <h1 className="text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">{title}</h1>
           <p className="mt-2 text-sm text-gray-500">Last updated: {updated}</p>

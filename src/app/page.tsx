@@ -7,6 +7,7 @@ import {
   ProductTour,
   DraftingSpotlight,
   FeatureGrid,
+  AiAssistantSection,
   HowItWorks,
   AudienceRouter,
   SecuritySection,
@@ -18,6 +19,7 @@ import {
   CTASection,
   LandingFooter,
   Reveal,
+  landingFonts,
 } from '@/components/landing'
 import { COMPANY } from '@/lib/company'
 import { SITE_URL } from '@/lib/site'
@@ -120,21 +122,16 @@ const structuredData = {
 }
 
 /**
- * Homepage. A guided journey that scans in five seconds per section but
- * carries the platform's full depth behind tabs and expandables:
- * Hero (what/who/why + capability strip) → Story (the problem, felt, plus the
- * full lifecycle) → FourPromises (the solution in four beats, expandable) →
- * ProductTour (nine capabilities working, with facts) → DraftingSpotlight
- * (the strongest single reason to buy, in one visual) → FeatureGrid (the
- * supporting capabilities, one compact band) → HowItWorks (setup + the
- * 60-second pipeline) → AudienceRouter (whoever you are, this fits) →
- * Security (the access flow and the facts) → Roi (the price of the old way) →
- * SocialProof (proof you can verify today, honestly) → Pricing (real plans,
- * value-framed) → FAQ (everything a cautious buyer asks) → CTA (final push).
+ * Homepage, in the order a buyer asks questions:
+ * Hero (what it is, shown) → Story (the problem, felt) → Product (four
+ * promises, the capabilities working, the supporting system) → Reply (the
+ * strongest single reason to buy) → AI assistant (use it from the assistant
+ * you already have) → How it works → Solutions (whoever you are, this fits) →
+ * Security → Proof and comparison → The math → Pricing → FAQ → CTA.
  */
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className={`${landingFonts} min-h-screen bg-white text-ink antialiased`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -144,14 +141,15 @@ export default function Home() {
       <Reveal><StorySection /></Reveal>
       <Reveal><FourPromises /></Reveal>
       <Reveal><ProductTour /></Reveal>
-      <Reveal><DraftingSpotlight /></Reveal>
       <Reveal><FeatureGrid /></Reveal>
+      <Reveal><DraftingSpotlight /></Reveal>
+      <Reveal><AiAssistantSection /></Reveal>
       <Reveal><HowItWorks /></Reveal>
       <Reveal><AudienceRouter /></Reveal>
       <Reveal><SecuritySection /></Reveal>
-      <Reveal><RoiSection /></Reveal>
       <Reveal><SocialProof /></Reveal>
       <Reveal><ComparisonSection /></Reveal>
+      <Reveal><RoiSection /></Reveal>
       <Reveal><PricingPreview /></Reveal>
       <Reveal><FaqSection /></Reveal>
       <Reveal><CTASection /></Reveal>

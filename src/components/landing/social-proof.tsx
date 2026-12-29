@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SectionHeader } from './section-header'
 import { ArrowRight, FileSearch, IndianRupee, ShieldCheck, Ban } from 'lucide-react'
 
 /**
@@ -35,47 +36,39 @@ const proofs = [
 
 export function SocialProof() {
   return (
-    <section className="bg-white py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700">
-            Why trust us
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            We&apos;re new. Here&apos;s proof that doesn&apos;t need our word for it.
-          </h2>
-          <p className="mt-4 text-lg text-gray-600">
-            The most convincing demo is your own GSTIN. Everything else you can
-            check before signing up.
-          </p>
-        </div>
+    <section className="lp-section bg-paper pb-0 md:pb-0">
+      <div className="lp-container">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+          <div>
+            <SectionHeader
+              eyebrow="Why trust us"
+              title="We&apos;re new. Here&apos;s proof that doesn&apos;t need our word for it."
+              lead="The most convincing demo is your own GSTIN. Everything else you can check before signing up."
+            />
+            <p className="mt-8 text-[15px] leading-relaxed text-ink-muted">
+              Being an early customer has one real perk: your feedback shapes the roadmap.
+            </p>
+            <Link href="/register" className="lp-link group mt-4">
+              Judge us on your own notice
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </Link>
+          </div>
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2">
-          {proofs.map((proof) => (
-            <div
-              key={proof.title}
-              className="rounded-2xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-lg"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-azure-50 text-azure-700 ring-1 ring-inset ring-azure-100">
-                <proof.icon className="h-5 w-5" aria-hidden />
+          <dl className="border-b border-line">
+            {proofs.map((proof, i) => (
+              <div key={proof.title} className="flex gap-6 border-t border-line py-7">
+                <span className="font-mono text-xs leading-7 text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <dt className="flex items-center gap-2.5 text-lg font-semibold text-ink">
+                    <proof.icon className="h-[18px] w-[18px] text-primary-600" aria-hidden />
+                    {proof.title}
+                  </dt>
+                  <dd className="mt-2 text-[15px] leading-relaxed text-ink-muted">{proof.body}</dd>
+                </div>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-gray-950">{proof.title}</h3>
-              <p className="mt-2 leading-relaxed text-gray-600">{proof.body}</p>
-            </div>
-          ))}
+            ))}
+          </dl>
         </div>
-
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-gray-500">
-          Being an early customer has one real perk: your feedback shapes the
-          roadmap.{' '}
-          <Link
-            href="/register"
-            className="inline-flex items-center gap-1 font-semibold text-primary-600 underline-offset-2 hover:underline"
-          >
-            Judge us on your own notice
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </Link>
-        </p>
       </div>
     </section>
   )

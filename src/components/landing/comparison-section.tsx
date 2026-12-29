@@ -1,4 +1,5 @@
-import { Check, Minus, CircleDot, ShieldCheck, Sparkles } from 'lucide-react'
+import { Check, Minus, CircleDot } from 'lucide-react'
+import { SectionHeader } from './section-header'
 import { COMPANY } from '@/lib/company'
 
 /**
@@ -70,25 +71,6 @@ const ROWS: { capability: string; values: Support[] }[] = [
   },
 ]
 
-/** A few plain-English reasons, above the matrix, for scanners who skip tables. */
-const HIGHLIGHTS = [
-  {
-    icon: Sparkles,
-    title: 'Built for notices, not just filing',
-    body: 'Most tools here are accounting or return-filing platforms. EffortlessInsight exists to catch, explain and answer GST notices before the deadline.',
-  },
-  {
-    icon: CircleDot,
-    title: 'Understand the risk instantly',
-    body: 'A 0–100 risk score and a plain-English explanation in English and Hindi — with the reasoning shown — so you know how serious a notice is in minutes.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Draft, collaborate, stay in control',
-    body: 'An AI-drafted reply with cited sections, a dedicated CA role and approvals, and a full audit trail. Nothing is ever filed without you.',
-  },
-]
-
 function SupportCell({ value, highlight }: { value: Support; highlight: boolean }) {
   if (value === 'yes') {
     return (
@@ -119,7 +101,7 @@ function SupportCell({ value, highlight }: { value: Support; highlight: boolean 
   }
   return (
     <span className="inline-flex items-center justify-center">
-      <Minus className="h-4 w-4 text-gray-300" aria-hidden />
+      <Minus className="h-4 w-4 text-ink/20" aria-hidden />
       <span className="sr-only">Not clearly listed</span>
     </span>
   )
@@ -127,79 +109,41 @@ function SupportCell({ value, highlight }: { value: Support; highlight: boolean 
 
 export function ComparisonSection() {
   return (
-    <section id="comparison" className="scroll-mt-header bg-gray-50 py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-primary-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700 shadow-sm">
-            How we compare
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            Most GST tools file your returns. We answer your notices.
-          </h2>
-          <p className="mt-4 text-lg text-gray-600">
-            Great accounting and filing software already exists. EffortlessInsight is
-            built for the job those tools leave to you — catching every GST notice,
-            explaining it, and getting a reply out before the deadline.
-          </p>
-        </div>
+    <section id="comparison" className="lp-section bg-paper">
+      <div className="lp-container">
+        <SectionHeader
+          eyebrow="How we compare"
+          title="Most GST tools file your returns. We answer your notices."
+          lead="Great accounting and filing software already exists. EffortlessInsight is built for the job those tools leave to you: catching every GST notice, explaining it, and getting a reply out before the deadline."
+        />
 
-        {/* Plain-English highlights for people who skip tables */}
-        <div className="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {HIGHLIGHTS.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-lg"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-azure-50 text-azure-700 ring-1 ring-inset ring-azure-100">
-                <item.icon className="h-5 w-5" aria-hidden />
-              </div>
-              <h3 className="mt-4 font-semibold text-gray-950">{item.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{item.body}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Comparison matrix — horizontally scrollable on small screens, with a
-            sticky first column so the capability label stays visible. */}
-        <div className="mx-auto mt-10 max-w-6xl">
-          <p className="mb-2 text-center text-xs text-gray-500 lg:hidden" aria-hidden>
+        {/* Comparison matrix: scrolls sideways on small screens, with a sticky
+            first column so the capability label stays visible. */}
+        <div className="mt-12 md:mt-16">
+          <p className="mb-3 text-xs text-ink-faint lg:hidden" aria-hidden>
             Scroll the table sideways to compare →
           </p>
-          <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-card">
-            <table className="w-full min-w-[720px] border-collapse text-sm">
+          <div className="overflow-x-auto rounded-3xl border border-line bg-white">
+            <table className="w-full min-w-[760px] border-collapse text-sm">
               <caption className="sr-only">
-                Comparison of {COMPANY.brand} and other GST tools across GST
-                notice-management capabilities
+                Comparison of {COMPANY.brand} and other GST tools across GST notice-management capabilities
               </caption>
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th
-                    scope="col"
-                    className="sticky left-0 z-10 bg-white px-4 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-500"
-                  >
+                <tr className="border-b border-line">
+                  <th scope="col" className="lp-label sticky left-0 z-10 bg-white px-6 py-5 text-left">
                     Capability
                   </th>
                   {COLUMNS.map((col) => (
                     <th
                       key={col.key}
                       scope="col"
-                      className={
-                        col.highlight
-                          ? 'bg-azure-50 px-3 py-4 text-center align-bottom'
-                          : 'px-3 py-4 text-center align-bottom'
-                      }
+                      className={col.highlight ? 'bg-azure-50 px-3 py-5 text-center align-bottom' : 'px-3 py-5 text-center align-bottom'}
                     >
-                      <span
-                        className={
-                          col.highlight
-                            ? 'text-sm font-bold text-azure-700'
-                            : 'text-sm font-semibold text-gray-700'
-                        }
-                      >
+                      <span className={col.highlight ? 'text-sm font-semibold text-primary-800' : 'text-sm font-medium text-ink-muted'}>
                         {col.label}
                       </span>
                       {col.highlight && (
-                        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-azure-500">
+                        <span className="mt-1 block font-mono text-[10px] uppercase tracking-wider text-primary-600">
                           Notice-first
                         </span>
                       )}
@@ -208,26 +152,15 @@ export function ComparisonSection() {
                 </tr>
               </thead>
               <tbody>
-                {ROWS.map((row, rowIndex) => (
-                  <tr
-                    key={row.capability}
-                    className={rowIndex % 2 === 1 ? 'bg-gray-50/50' : 'bg-white'}
-                  >
-                    <th
-                      scope="row"
-                      className={`sticky left-0 z-10 px-4 py-3 text-left font-medium text-gray-800 ${
-                        rowIndex % 2 === 1 ? 'bg-gray-50' : 'bg-white'
-                      }`}
-                    >
+                {ROWS.map((row) => (
+                  <tr key={row.capability} className="border-b border-line last:border-b-0">
+                    <th scope="row" className="sticky left-0 z-10 bg-white px-6 py-4 text-left font-medium text-ink-soft">
                       {row.capability}
                     </th>
                     {row.values.map((value, colIndex) => {
                       const col = COLUMNS[colIndex]
                       return (
-                        <td
-                          key={col.key}
-                          className={`px-3 py-3 text-center ${col.highlight ? 'bg-azure-50/60' : ''}`}
-                        >
+                        <td key={col.key} className={`px-3 py-4 text-center ${col.highlight ? 'bg-azure-50/70' : ''}`}>
                           <SupportCell value={value} highlight={col.highlight ?? false} />
                         </td>
                       )
@@ -238,31 +171,32 @@ export function ComparisonSection() {
             </table>
           </div>
 
-          {/* Legend */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-gray-600">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-mint-100">
-                <Check className="h-3 w-3 text-mint-600" aria-hidden />
+          <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            {/* Legend */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-mint-100">
+                  <Check className="h-3 w-3 text-mint-600" aria-hidden />
+                </span>
+                Available
               </span>
-              Available
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CircleDot className="h-4 w-4 text-amber-500" aria-hidden />
-              Limited / part of a broader suite
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Minus className="h-4 w-4 text-gray-300" aria-hidden />
-              Not clearly listed
-            </span>
-          </div>
+              <span className="inline-flex items-center gap-1.5">
+                <CircleDot className="h-4 w-4 text-amber-500" aria-hidden />
+                Limited / part of a broader suite
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Minus className="h-4 w-4 text-ink/20" aria-hidden />
+                Not clearly listed
+              </span>
+            </div>
 
-          {/* Honest, legally-safe disclaimer — kept to the minimum that covers us:
-              dated + "—" means undocumented (not absent) + trademark note + verify. */}
-          <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-gray-400">
-            Based on public information, Oct 2026; &ldquo;—&rdquo; means not clearly listed,
-            not absent. Trademarks belong to their owners — verify current features with each
-            vendor.
-          </p>
+            {/* Honest, legally-safe disclaimer, kept to the minimum that covers us:
+                dated + "—" means undocumented (not absent) + trademark note + verify. */}
+            <p className="max-w-xl text-xs leading-relaxed text-ink-faint lg:text-right">
+              Based on public information, Oct 2026; &ldquo;—&rdquo; means not clearly listed, not absent.
+              Trademarks belong to their owners. Verify current features with each vendor.
+            </p>
+          </div>
         </div>
       </div>
     </section>

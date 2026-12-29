@@ -68,6 +68,19 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        // Marketing-site neutrals: one ink for text, one warm paper for bands,
+        // one hairline. Used by the landing pages only.
+        ink: {
+          DEFAULT: '#0d1b2a',
+          soft: '#22303f',
+          muted: '#526072',
+          faint: '#667380',
+        },
+        paper: {
+          DEFAULT: '#f7f5f0',
+          deep: '#efece4',
+        },
+        line: '#e6e2d9',
         // Calm Intelligence accent families (see DESIGN_SYSTEM.md)
         azure: {
           DEFAULT: 'hsl(var(--azure))',
@@ -143,7 +156,10 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Inter', 'system-ui', 'sans-serif'],
+        // The landing pages set --font-display / --font-mono (see
+        // components/landing/fonts.ts); everywhere else these fall back.
+        display: ['var(--font-display, Inter)', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono, ui-monospace)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
         // Refined, neutral elevation scale — soft layered shadows instead of

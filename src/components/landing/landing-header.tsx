@@ -6,14 +6,14 @@ import Image from 'next/image'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { AnnouncementBar } from './announcement-bar'
 
 const navLinks = [
-  { href: '/#tour', label: 'Product tour' },
-  { href: '/#platform', label: 'Platform' },
+  { href: '/#product', label: 'Product' },
+  { href: '/#ai-assistants', label: 'AI assistant' },
   { href: '/#how-it-works', label: 'How it works' },
   { href: '/#solutions', label: 'Solutions' },
   { href: '/#security', label: 'Security' },
-  { href: '/#comparison', label: 'Why us vs others' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/#faq', label: 'FAQ' },
 ]
@@ -23,7 +23,13 @@ const spyIds = navLinks
   .map((link) => (link.href.startsWith('/#') ? link.href.slice(2) : null))
   .filter((id): id is string => Boolean(id))
 
-export function LandingHeader() {
+/**
+ * @param showAnnouncement Shows a thin bar above the navigation that points to the
+ * AI assistant section. It is there at the top of the page and steps aside on scroll,
+ * so the compact header and the section anchors keep their positions. On by default;
+ * a page under this header needs top padding of pt-36 / md:pt-44 to clear it.
+ */
+export function LandingHeader({ showAnnouncement = true }: { showAnnouncement?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeId, setActiveId] = useState('')
@@ -124,17 +130,20 @@ export function LandingHeader() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         isScrolled
-          ? 'border-b border-gray-200/70 bg-white/80 py-2.5 shadow-soft backdrop-blur-xl supports-[backdrop-filter]:bg-white/70'
+          ? 'border-b border-line bg-white/85 py-2.5 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75'
           : 'border-b border-transparent bg-transparent py-4'
       )}
     >
+      {/* Announcement bar: full width, above the navigation. The negative margin cancels the header's top padding. */}
+      {showAnnouncement && !isScrolled && <AnnouncementBar className="-mt-4 mb-3" />}
+
       {/* Reading-progress hairline on the header's bottom edge */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-azure-500 via-azure-400 to-lavender-500 transition-transform duration-150 ease-out motion-reduce:transition-none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-azure-500 to-azure-400 transition-transform duration-150 ease-out motion-reduce:transition-none"
         style={{ transform: `scaleX(${progress})` }}
       />
-      <div className="container mx-auto px-4">
+      <div className="lp-container">
         <nav className="flex items-center justify-between" aria-label="Main">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0 rounded-lg focus-ring">
@@ -152,13 +161,13 @@ export function LandingHeader() {
               indicator that glides to the active section / hovered link. Shown at
               xl where all items fit comfortably. */}
           <div
-            className="relative hidden items-center gap-0.5 rounded-full border border-gray-200/70 bg-white/60 p-1 shadow-sm backdrop-blur-md xl:flex"
+            className="relative hidden items-center gap-0.5 rounded-full border border-line bg-white/70 p-1 backdrop-blur-md lg:flex"
             onMouseLeave={resetIndicator}
           >
             {/* Sliding glass pill (behind the labels) */}
             <span
               aria-hidden
-              className="pointer-events-none absolute rounded-full bg-gradient-to-br from-azure-50 to-lavender-50 shadow-sm ring-1 ring-azure-100 transition-[left,width,top,height,opacity] duration-300 ease-out motion-reduce:transition-none"
+              className="pointer-events-none absolute rounded-full bg-paper-deep transition-[left,width,top,height,opacity] duration-300 ease-out motion-reduce:transition-none"
               style={{
                 left: indicator.left,
                 width: indicator.width,
@@ -182,8 +191,8 @@ export function LandingHeader() {
                   className={cn(
                     'relative z-10 rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus-ring',
                     isActive
-                      ? 'text-primary-700'
-                      : 'text-gray-600 hover:text-primary-700'
+                      ? 'text-ink'
+                      : 'text-ink-muted hover:text-ink'
                   )}
                 >
                   {link.label}
@@ -197,14 +206,14 @@ export function LandingHeader() {
             <Button
               variant="ghost"
               asChild
-              className="hidden text-gray-700 hover:text-gray-950 md:inline-flex"
+              className="hidden rounded-full text-ink-soft hover:text-ink md:inline-flex"
             >
               <Link href="/login">Sign in</Link>
             </Button>
             <Button
               asChild
               size="sm"
-              className="group shadow-soft transition-all hover:-translate-y-px hover:shadow-elevated md:h-10 md:px-5"
+              className="group rounded-full bg-primary-600 hover:bg-primary-700 md:h-10 md:px-5"
             >
               <Link href="/register">
                 <span className="md:hidden">Start free</span>
@@ -213,7 +222,7 @@ export function LandingHeader() {
               </Link>
             </Button>
             <button
-              className="rounded-lg p-2 text-gray-700 transition-colors hover:bg-gray-100 xl:hidden focus-ring"
+              className="rounded-lg p-2 text-ink-soft transition-colors hover:bg-paper-deep lg:hidden focus-ring"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle menu"
               aria-expanded={isMobileMenuOpen}
@@ -225,7 +234,7 @@ export function LandingHeader() {
 
         {/* Mobile Menu — floating card panel */}
         {isMobileMenuOpen && (
-          <div className="animate-fade-in-down xl:hidden">
+          <div className="animate-fade-in-down lg:hidden">
             <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200/80 bg-white/95 p-2 shadow-elevated backdrop-blur-xl">
               <div className="flex flex-col">
                 {navLinks.map((link) => {

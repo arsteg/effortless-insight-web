@@ -1,3 +1,4 @@
+import { landingFonts } from './fonts'
 import Link from 'next/link'
 import { ArrowRight, Check, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -24,11 +25,11 @@ export interface AudiencePageContent {
  */
 export function AudiencePage({ content }: { content: AudiencePageContent }) {
   return (
-    <main className="min-h-screen bg-white">
+    <main className={`${landingFonts} min-h-screen bg-white`}>
       <LandingHeader />
 
       {/* Hero */}
-      <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
+      <section className="relative overflow-hidden pt-36 pb-14 md:pt-44 md:pb-20">
         <div
           aria-hidden
           className="absolute inset-x-0 top-0 h-[500px] bg-gradient-to-b from-secondary/80 to-transparent"

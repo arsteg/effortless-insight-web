@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { BillingToggle, PlanComparison } from '@/components/features/billing'
+import { AnnouncementBar } from '@/components/landing/announcement-bar'
 import { COMPANY } from '@/lib/company'
 import { usePlans } from '@/hooks/use-billing'
 import { formatAmount } from '@/lib/api/billing'
@@ -111,6 +112,7 @@ export default function PricingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqSchema) }}
       />
+      <AnnouncementBar />
       {/* Header */}
       <header className="container mx-auto px-4 py-6">
         <nav className="flex items-center justify-between">

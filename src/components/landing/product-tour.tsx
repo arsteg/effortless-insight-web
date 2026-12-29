@@ -32,19 +32,17 @@ import { cn } from '@/lib/utils'
 
 function BrowserFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl shadow-gray-200/60">
-      <div className="flex items-center gap-1.5 border-b border-gray-100 bg-gray-50 px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-gray-200" />
-        <span className="h-2.5 w-2.5 rounded-full bg-gray-200" />
-        <span className="h-2.5 w-2.5 rounded-full bg-gray-200" />
-        <span className="ml-3 rounded-md bg-white px-3 py-0.5 text-[11px] text-gray-400">
+    <div className="lp-window">
+      <div className="flex items-center gap-1.5 border-b border-line bg-paper px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-ink/10" />
+        <span className="h-2.5 w-2.5 rounded-full bg-ink/10" />
+        <span className="h-2.5 w-2.5 rounded-full bg-ink/10" />
+        <span className="ml-3 rounded-md border border-line bg-white px-3 py-0.5 font-mono text-[11px] text-ink-faint">
           effortlessinsight.in
         </span>
-        {/* All figures, clients and names in the mockups are illustrative —
+        {/* All figures, clients and names in the mockups are illustrative,
             labeled so nobody reads them as real company performance. */}
-        <span className="ml-auto rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-400">
-          Sample data
-        </span>
+        <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-ink-faint">Sample data</span>
       </div>
       <div className="p-5">{children}</div>
     </div>
@@ -53,11 +51,11 @@ function BrowserFrame({ children }: { children: React.ReactNode }) {
 
 function PhoneFrame({ children, header }: { children: React.ReactNode; header: React.ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[2rem] border-[6px] border-gray-900 bg-white shadow-xl">
+    <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-white shadow-elevated">
       {header}
       <div className="p-3">
         {children}
-        <p className="mt-2 text-center text-[10px] font-medium text-gray-400">Sample data</p>
+        <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-wider text-ink-faint">Sample data</p>
       </div>
     </div>
   )
@@ -514,69 +512,73 @@ export function ProductTour() {
   const [active, setActive] = useState(tabs[0])
 
   return (
-    <section id="tour" className="scroll-mt-header bg-gray-50 py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-primary-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700 shadow-sm">
-            Product tour
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            See the operating system at work
-          </h2>
-          <p className="mt-4 text-lg text-gray-600">
-            One platform for the entire life of a notice — from the moment it
-            appears on the portal to the day the reply is filed.
+    <section id="tour" className="lp-section bg-paper pt-16 md:pt-24">
+      <div className="lp-container">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink md:text-[1.75rem]">
+            See it at work
+          </h3>
+          <p className="max-w-sm text-[15px] leading-relaxed text-ink-muted [text-wrap:balance] sm:text-right">
+            One platform for the entire life of a notice. Pick a capability to see it.
           </p>
         </div>
 
-        {/* Tab bar — plain toggle buttons; a full ARIA tab pattern (panels,
-            roving focus) is overkill here and half-doing it hurts SRs */}
-        <div className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2" aria-label="Product capabilities">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              aria-pressed={active.id === tab.id}
-              onClick={() => setActive(tab)}
-              className={cn(
-                'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors',
-                active.id === tab.id
-                  ? 'border-transparent bg-primary text-white shadow-card'
-                  : 'border-gray-200 bg-white text-gray-700 shadow-sm hover:-translate-y-0.5 hover:border-primary-300 hover:text-primary-700 hover:shadow-md'
-              )}
-            >
-              <tab.icon className="h-4 w-4" aria-hidden />
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Active panel — keyed so each tab switch replays the entrance */}
-        <div key={active.id} className="animate-fade-in mx-auto mt-10 grid max-w-5xl items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h3 className="text-2xl font-bold tracking-tight text-gray-950 md:text-3xl">
-              {active.outcome}
-            </h3>
-            <p className="mt-4 text-lg leading-relaxed text-gray-600">{active.body}</p>
-            <ul className="mt-6 space-y-3">
-              {active.facts.map((fact) => (
-                <li key={fact} className="flex gap-3 text-[15px] leading-relaxed text-gray-700">
-                  <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-mint-100">
-                    <Check className="h-3 w-3 text-mint-600" aria-hidden />
-                  </span>
-                  {fact}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/register"
-              className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 transition-colors hover:text-primary-700"
-            >
-              Try it free for 14 days
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+        <div className="mt-8">
+          {/* Capability list: plain toggle buttons; a full ARIA tab pattern
+              (panels, roving focus) is overkill here and half-doing it hurts SRs */}
+          <div
+            className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+            aria-label="Product capabilities"
+          >
+            {tabs.map((tab) => {
+              const on = active.id === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  aria-pressed={on}
+                  onClick={() => setActive(tab)}
+                  className={cn(
+                    'inline-flex h-10 flex-shrink-0 items-center rounded-full border px-4 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                    on
+                      ? 'border-ink bg-ink text-white'
+                      : 'border-line bg-white text-ink-muted hover:border-ink/25 hover:text-ink'
+                  )}
+                >
+                  {tab.label}
+                </button>
+              )
+            })}
           </div>
-          <div className="rounded-3xl bg-gradient-to-br from-secondary via-card to-lavender-50 p-4 shadow-inner md:p-7">
-            <active.mock />
+
+          {/* Active panel, keyed so each switch replays the entrance */}
+          <div
+            key={active.id}
+            className="animate-fade-in mt-6 grid items-center gap-10 rounded-3xl border border-line bg-white p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:p-12"
+          >
+            <div>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-azure-50 text-primary-700 ring-1 ring-inset ring-azure-100">
+                <active.icon className="h-5 w-5" aria-hidden />
+              </span>
+              <h4 className="mt-6 font-display text-2xl font-semibold leading-tight tracking-[-0.025em] text-ink md:text-[2rem]">
+                {active.outcome}
+              </h4>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">{active.body}</p>
+              <ul className="mt-6 space-y-3.5 border-t border-line pt-6">
+                {active.facts.map((fact) => (
+                  <li key={fact} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">
+                    <Check className="mt-1 h-4 w-4 flex-shrink-0 text-mint-600" aria-hidden />
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/register" className="lp-link group mt-7">
+                Try it free for 14 days
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </Link>
+            </div>
+            <div className="rounded-2xl bg-paper p-4 sm:p-6">
+              <active.mock />
+            </div>
           </div>
         </div>
       </div>

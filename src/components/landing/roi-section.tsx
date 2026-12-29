@@ -1,6 +1,7 @@
 'use client'
 
-import { X, Check, TrendingDown, Clock, Wallet } from 'lucide-react'
+import { TrendingDown, Clock, Wallet } from 'lucide-react'
+import { SectionHeader } from './section-header'
 import { usePlans } from '@/hooks/use-billing'
 import { formatAmount } from '@/lib/api/billing'
 import type { Plan } from '@/types/billing'
@@ -14,25 +15,6 @@ import type { Plan } from '@/types/billing'
  * (same API as the pricing page and Admin app), so plans created or edited
  * in the admin panel are reflected here automatically — nothing hardcoded.
  */
-
-const beforeAfter = [
-  {
-    problem: 'Hours decoding legal jargon — or waiting days for a callback',
-    solution: 'Plain English and Hindi summaries, minutes after the notice lands',
-  },
-  {
-    problem: 'Deadlines tracked in heads, diaries and spreadsheets',
-    solution: 'Dates auto-extracted, on a calendar, with reminders at 7, 3 and 1 day',
-  },
-  {
-    problem: 'No idea how serious a notice is until someone senior reads it',
-    solution: 'Risk score 0–100 with the reasoning, the moment it arrives',
-  },
-  {
-    problem: 'Notices, replies and proofs scattered across email and WhatsApp',
-    solution: 'One workspace per notice — documents, comments, drafts, history',
-  },
-]
 
 // The illustrative incident: a ₹2,45,000 ITC demand mishandled for a year —
 // 10% penalty (₹24,500) + 18% p.a. interest (₹44,100) + mid-range CA fee.
@@ -66,24 +48,24 @@ interface Bar {
 
 function BarFigure({ title, bars }: { title: string; bars: Bar[] }) {
   return (
-    <figure className="rounded-2xl border border-gray-200 bg-white p-7">
-      <figcaption className="font-semibold text-gray-950">{title}</figcaption>
-      <div className="mt-5 space-y-5">
+    <figure className="p-7 sm:p-10">
+      <figcaption className="lp-label">{title}</figcaption>
+      <div className="mt-7 space-y-7">
         {bars.map((bar) => (
           <div key={bar.label}>
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="text-sm leading-snug text-gray-600">{bar.label}</p>
-              <p className={`text-sm font-bold ${bar.accent ? 'text-primary-700' : 'text-gray-900'}`}>
+            <div className="flex items-end justify-between gap-6">
+              <p className="text-sm leading-snug text-ink-muted">{bar.label}</p>
+              <p
+                className={`nums flex-shrink-0 font-display text-2xl font-semibold tracking-[-0.02em] ${
+                  bar.accent ? 'text-primary-700' : 'text-ink'
+                }`}
+              >
                 {bar.display}
               </p>
             </div>
-            <div className="mt-1.5 h-3 w-full rounded-full bg-gray-100">
+            <div className="mt-3 h-2 w-full rounded-full bg-paper-deep">
               <div
-                className={`h-3 rounded-full ${
-                  bar.accent
-                    ? 'bg-primary'
-                    : 'bg-[#94a3b8]'
-                }`}
+                className={`h-2 rounded-full ${bar.accent ? 'bg-primary-600' : 'bg-ink/45'}`}
                 style={{ width: `${Math.max(bar.pct, 2)}%` }}
               />
             </div>
@@ -150,96 +132,63 @@ export function RoiSection() {
     : undefined
 
   return (
-    <section id="why" className="scroll-mt-header bg-gray-50 py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-primary-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700 shadow-sm">
-            The math
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            Cheaper than the problem it prevents
-          </h2>
-          <p className="mt-4 text-lg text-gray-600">
-            A single mishandled notice can cost more than years of any plan.
-            Here&apos;s what actually changes.
-          </p>
-        </div>
+    <section id="why" className="lp-section bg-white">
+      <div className="lp-container">
+        <SectionHeader
+          eyebrow="The math"
+          title="Cheaper than the problem it prevents"
+          lead="A single mishandled notice can cost more than years of any plan."
+        />
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-8 lg:grid-cols-[3fr_2fr]">
-          {/* Before / after */}
-          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-            <div className="grid grid-cols-2 border-b border-gray-100 bg-gray-50/60 text-center text-xs font-semibold uppercase tracking-wide">
-              <p className="px-4 py-3 text-gray-400">The old way</p>
-              <p className="border-l border-gray-100 px-4 py-3 text-primary-600">
-                With EffortlessInsight
-              </p>
+        {/* What a mishandled notice costs */}
+        <dl className="mt-12 grid border-y border-line md:mt-16 md:grid-cols-3 md:divide-x md:divide-line">
+          {stakes.map((s) => (
+            <div key={s.label} className="border-b border-line py-8 last:border-b-0 md:border-b-0 md:px-8 md:first:pl-0 md:last:pr-0">
+              <s.icon className="h-5 w-5 text-coral-500" aria-hidden />
+              <dd className="nums mt-5 font-display text-4xl font-semibold tracking-[-0.03em] text-ink md:text-[2.75rem]">
+                {s.stat}
+              </dd>
+              <dt className="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-ink-muted">{s.label}</dt>
             </div>
-            {beforeAfter.map((row) => (
-              <div key={row.problem} className="grid grid-cols-2 border-b border-gray-100 last:border-b-0">
-                <div className="flex gap-2.5 px-4 py-4">
-                  <X className="mt-0.5 h-4 w-4 flex-shrink-0 text-coral-400" aria-hidden />
-                  <p className="text-sm leading-relaxed text-gray-500">{row.problem}</p>
-                </div>
-                <div className="flex gap-2.5 border-l border-gray-100 px-4 py-4">
-                  <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-mint-600" aria-hidden />
-                  <p className="text-sm leading-relaxed text-gray-700">{row.solution}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* What's at stake */}
-          <div className="flex flex-col rounded-2xl border border-gray-200 bg-white p-8">
-            <h3 className="font-semibold text-gray-950">What a mishandled notice costs</h3>
-            <div className="mt-5 flex-1 space-y-5">
-              {stakes.map((s) => (
-                <div key={s.label} className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-coral-50 text-coral-500">
-                    <s.icon className="h-5 w-5" aria-hidden />
-                  </div>
-                  <div>
-                    <p className="text-lg font-bold text-gray-950">{s.stat}</p>
-                    <p className="text-sm leading-relaxed text-gray-600">{s.label}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 rounded-xl bg-primary-50 p-4">
-              <p className="text-sm font-semibold text-primary-900">
-                Illustrative: a CA practice or multi-GSTIN business seeing 50 notices a year
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-primary-800">
-                Saving ~4 hours of work per notice plus avoiding one late-reply
-                penalty typically outweighs a full year of
-                {plan ? ` the ${plan.displayName} plan` : ' any plan'} — many
-                times over.
-              </p>
-            </div>
-          </div>
-        </div>
+          ))}
+        </dl>
 
         {/* The same math, drawn */}
-        <div className="mx-auto mt-8 grid max-w-5xl gap-8 lg:grid-cols-2">
+        <div
+          className={`mt-10 grid overflow-hidden rounded-3xl border border-line bg-white ${
+            moneyBars || isLoading ? 'lg:grid-cols-2 lg:divide-x lg:divide-line' : ''
+          }`}
+        >
           {moneyBars ? (
             <BarFigure title="The money: one incident vs a year of cover" bars={moneyBars} />
           ) : isLoading ? (
-            <div className="animate-pulse rounded-2xl border border-gray-200 bg-white p-7">
-              <div className="h-5 w-56 rounded bg-gray-200" />
-              <div className="mt-6 space-y-5">
-                <div className="h-3 rounded-full bg-gray-100" />
-                <div className="h-3 w-2/5 rounded-full bg-gray-100" />
+            <div className="animate-pulse p-7 sm:p-10">
+              <div className="h-3 w-56 rounded bg-paper-deep" />
+              <div className="mt-8 space-y-8">
+                <div className="h-10 rounded bg-paper" />
+                <div className="h-10 rounded bg-paper" />
               </div>
             </div>
           ) : null}
-          <BarFigure title="The time: per notice, start to filed" bars={timeBars} />
+          <div className={moneyBars || isLoading ? 'border-t border-line lg:border-t-0' : 'max-w-2xl'}>
+            <BarFigure title="The time: per notice, start to filed" bars={timeBars} />
+          </div>
         </div>
-        <p className="mx-auto mt-4 max-w-5xl text-center text-xs text-gray-500">
-          Illustrative figures — based on a ₹2,45,000 ITC demand (10% penalty +
-          18% p.a. interest for a year, mid-range CA drafting fee) and typical
-          manual handling time.
-          {plan ? ' Plan price shown is the live yearly price from our catalog.' : ''}{' '}
-          Your numbers will vary.
-        </p>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-16">
+          <p className="border-l-2 border-primary-500 pl-5 text-[15px] leading-relaxed text-ink-soft">
+            <span className="font-semibold text-ink">
+              Illustrative: a CA practice or multi-GSTIN business seeing 50 notices a year.
+            </span>{' '}
+            Saving ~4 hours of work per notice plus avoiding one late-reply penalty typically outweighs a full
+            year of{plan ? ` the ${plan.displayName} plan` : ' any plan'}, many times over.
+          </p>
+          <p className="text-xs leading-relaxed text-ink-faint">
+            Illustrative figures, based on a ₹2,45,000 ITC demand (10% penalty + 18% p.a. interest for a year,
+            mid-range CA drafting fee) and typical manual handling time.
+            {plan ? ' Plan price shown is the live yearly price from our catalog.' : ''} Your numbers will vary.
+          </p>
+        </div>
       </div>
     </section>
   )

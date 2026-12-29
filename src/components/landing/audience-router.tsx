@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SectionHeader } from './section-header'
 import { ArrowRight, Check, Building2, Calculator, Landmark } from 'lucide-react'
 
 const audiences = [
@@ -42,58 +43,47 @@ const audiences = [
 
 export function AudienceRouter() {
   return (
-    <section id="solutions" className="scroll-mt-header bg-gray-50 py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-primary-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700 shadow-sm">
-            Who it&apos;s for
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            One product. Three ways to breathe easier.
-          </h2>
-        </div>
+    <section id="solutions" className="lp-section bg-paper">
+      <div className="lp-container">
+        <SectionHeader eyebrow="Who it&apos;s for" title="One product. Three ways to breathe easier." />
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
+        <div className="mt-12 grid overflow-hidden rounded-3xl border border-line bg-white md:mt-16 lg:grid-cols-3">
           {audiences.map((audience) => (
             <Link
               key={audience.href}
               href={audience.href}
-              className="group flex flex-col rounded-2xl border border-gray-200/80 bg-white p-8 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-elevated"
+              className="group flex flex-col border-b border-line p-7 transition-colors last:border-b-0 hover:bg-azure-50/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 sm:p-9 lg:border-b-0 lg:border-r lg:last:border-r-0"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-azure-50 text-azure-700 ring-1 ring-inset ring-azure-100 transition-transform group-hover:scale-105">
-                <audience.icon className="h-5 w-5" aria-hidden />
-              </div>
-              <h3 className="mt-5 text-lg font-semibold text-gray-950">{audience.title}</h3>
-              <p className="mt-2 leading-relaxed text-gray-600">{audience.body}</p>
-              <ul className="mt-4 flex-1 space-y-2">
+              <audience.icon className="h-6 w-6 text-primary-600" aria-hidden />
+              <h3 className="lp-h3 mt-6 text-2xl">{audience.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{audience.body}</p>
+              <ul className="mt-6 space-y-3 border-t border-line pt-6">
                 {audience.wins.map((win) => (
-                  <li key={win} className="flex gap-2 text-sm text-gray-600">
+                  <li key={win} className="flex gap-2.5 text-sm leading-relaxed text-ink-soft">
                     <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-mint-600" aria-hidden />
                     {win}
                   </li>
                 ))}
               </ul>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600">
+              <span className="lp-link mt-auto pt-8">
                 {audience.cta}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>
             </Link>
           ))}
         </div>
 
-        {/* CA reassurance band — names the fear (replacement) and disarms it */}
-        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-primary-100 bg-white p-8 text-center shadow-soft">
-          <p className="eyebrow justify-center text-primary-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary-500" aria-hidden />
-            For Chartered Accountants
-          </p>
-          <h3 className="mt-3 text-xl font-semibold tracking-tight text-gray-950 md:text-2xl">
-            Built to make CAs indispensable — not optional.
-          </h3>
-          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-gray-600">
-            We automate the monitoring and the first draft. You keep the
-            judgment, the filing and the client relationship — the expert work,
-            and the fee, stay yours. More clients handled, fewer notices missed,
+        {/* CA reassurance: names the fear (replacement) and disarms it */}
+        <div className="mt-6 grid gap-6 rounded-3xl bg-ink p-7 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
+          <div>
+            <p className="lp-eyebrow lp-eyebrow-dark">For Chartered Accountants</p>
+            <h3 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-[-0.025em] text-white md:text-[1.75rem]">
+              Built to make CAs indispensable, not optional.
+            </h3>
+          </div>
+          <p className="text-[15px] leading-relaxed text-slate-300">
+            We automate the monitoring and the first draft. You keep the judgment, the filing and the client
+            relationship: the expert work, and the fee, stay yours. More clients handled, fewer notices missed,
             zero blank pages. And for verified CA practices, the platform is free.
           </p>
         </div>

@@ -1,5 +1,6 @@
 import { Inbox, Sparkles, BellRing, FileCheck2 } from 'lucide-react'
 import { ChevronDown } from 'lucide-react'
+import { SectionHeader } from './section-header'
 
 const promises = [
   {
@@ -49,44 +50,43 @@ const promises = [
 ]
 
 /**
- * The four things a visitor should remember — each expandable into the
- * concrete capability facts behind the promise (scan first, depth on demand).
+ * The product in four beats. One ruled panel rather than four cards, each beat
+ * expandable into the concrete facts behind the promise.
  */
 export function FourPromises() {
   return (
-    <section id="product" className="scroll-mt-header bg-white py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700">
-            What you get
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            Four promises. Kept automatically.
-          </h2>
-        </div>
+    <section id="product" className="lp-section bg-paper pb-0 md:pb-0">
+      <div className="lp-container">
+        <SectionHeader
+          eyebrow="What you get"
+          title="Four promises. Kept automatically."
+          lead="From the moment a notice appears on the portal to the day the reply is filed, the work that used to depend on someone remembering now runs by itself."
+        />
 
-        <div className="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-2">
-          {promises.map((promise) => (
+        <div className="mt-12 grid overflow-hidden rounded-3xl border border-line bg-white md:mt-16 md:grid-cols-2 xl:grid-cols-4">
+          {promises.map((promise, i) => (
             <div
               key={promise.title}
-              className="group rounded-2xl border border-gray-200/80 bg-white p-8 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary-200 hover:shadow-elevated"
+              className="group relative flex flex-col border-b border-line p-7 last:border-b-0 md:p-8 md:odd:border-r xl:border-b-0 xl:border-r xl:last:border-r-0 md:[&:nth-last-child(-n+2)]:border-b-0"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-azure-50 text-azure-700 ring-1 ring-inset ring-azure-100">
-                <promise.icon className="h-5 w-5" aria-hidden />
+              <div className="flex items-center justify-between">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-azure-50 text-primary-700 ring-1 ring-inset ring-azure-100 transition-colors group-hover:bg-primary-600 group-hover:text-white">
+                  <promise.icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="font-mono text-xs text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-gray-950">{promise.title}</h3>
-              <p className="mt-2 leading-relaxed text-gray-600">{promise.body}</p>
-              <p className="mt-4 text-sm font-medium text-primary-700">{promise.proof}</p>
-
-              <details className="mt-4 border-t border-gray-100 pt-3 [&_svg.chevron]:open:rotate-180">
-                <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-gray-500 transition-colors hover:text-primary-700 [&::-webkit-details-marker]:hidden">
+              <h3 className="lp-h3 mt-6">{promise.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{promise.body}</p>
+              <p className="mt-5 text-sm font-medium text-ink">{promise.proof}</p>
+              <details className="group/d mt-auto pt-5">
+                <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-primary-700 transition-colors hover:text-primary-800 [&::-webkit-details-marker]:hidden">
                   How, exactly?
-                  <ChevronDown className="chevron h-4 w-4 transition-transform" aria-hidden />
+                  <ChevronDown className="h-4 w-4 transition-transform group-open/d:rotate-180" aria-hidden />
                 </summary>
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-4 space-y-3 border-t border-line pt-4">
                   {promise.details.map((detail) => (
-                    <li key={detail} className="flex gap-2 text-sm leading-relaxed text-gray-600">
-                      <span className="mt-[7px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-400" aria-hidden />
+                    <li key={detail} className="flex gap-2.5 text-sm leading-relaxed text-ink-muted">
+                      <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-primary-500" aria-hidden />
                       {detail}
                     </li>
                   ))}

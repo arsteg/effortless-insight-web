@@ -42,35 +42,30 @@ const features = [
 
 export function FeatureGrid() {
   return (
-    <section id="platform" className="scroll-mt-header bg-gray-50 py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-primary-100 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700 shadow-sm">
-            The supporting system
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-950 md:text-4xl">
-            And everything a notice touches, kept in order
-          </h2>
-          <p className="mt-4 text-lg text-gray-600">
-            Around the analysis and the reply sits the quiet machinery —
-            calendars, documents, history — so nothing lives in email threads
-            or someone&apos;s memory.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-10 grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="rounded-2xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-lg"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-azure-50 text-azure-700 ring-1 ring-inset ring-azure-100">
-                <feature.icon className="h-5 w-5" aria-hidden />
+    <section id="platform" className="scroll-mt-header bg-paper pb-20 md:pb-28">
+      <div className="lp-container">
+        <div className="grid gap-10 border-t border-line pt-12 lg:grid-cols-[320px_1fr] lg:gap-16">
+          <div>
+            <p className="lp-eyebrow">The supporting system</p>
+            <h3 className="mt-5 font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink md:text-[1.75rem]">
+              And everything a notice touches, kept in order
+            </h3>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">
+              Around the analysis and the reply sits the quiet machinery: calendars, documents and history, so
+              nothing lives in email threads or someone&apos;s memory.
+            </p>
+          </div>
+          <dl className="grid gap-x-10 sm:grid-cols-2">
+            {features.map((feature) => (
+              <div key={feature.title} className="flex gap-4 border-b border-line py-5 first:pt-0 sm:[&:nth-child(2)]:pt-0">
+                <feature.icon className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary-600" aria-hidden />
+                <div>
+                  <dt className="font-semibold text-ink">{feature.title}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-ink-muted">{feature.outcome}</dd>
+                </div>
               </div>
-              <h3 className="mt-4 font-semibold text-gray-950">{feature.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{feature.outcome}</p>
-            </div>
-          ))}
+            ))}
+          </dl>
         </div>
       </div>
     </section>

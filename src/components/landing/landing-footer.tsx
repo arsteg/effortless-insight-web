@@ -17,8 +17,8 @@ const footerLinks = {
   product: {
     title: 'Product',
     links: [
-      { label: 'Product tour', href: '/#tour' },
-      { label: 'Platform', href: '/#platform' },
+      { label: 'Product', href: '/#product' },
+      { label: 'AI assistant', href: '/#ai-assistants' },
       { label: 'How it works', href: '/#how-it-works' },
       { label: 'Security', href: '/#security' },
       { label: 'Pricing', href: '/pricing' },
@@ -52,17 +52,12 @@ const footerLinks = {
 
 export function LandingFooter() {
   return (
-    <footer className="relative bg-gray-950 text-white">
-      {/* Hairline brand accent along the top edge */}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-500/60 to-transparent"
-      />
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-6">
+    <footer className="bg-ink text-slate-400">
+      <div className="lp-container py-16 md:py-20">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
           {/* Logo & one-liner */}
-          <div className="col-span-2 md:col-span-3 lg:col-span-2">
-            <Link href="/" className="mb-5 inline-block">
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
+            <Link href="/" className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure-300">
               <Image
                 src="/logo.svg"
                 alt="EffortlessInsight logo - Return to homepage"
@@ -71,31 +66,25 @@ export function LandingFooter() {
                 className="h-9 w-auto brightness-0 invert"
               />
             </Link>
-            <p className="mb-6 max-w-sm text-gray-400">
-              India&apos;s AI-powered GST Notice Operating System. Notices —
-              found, explained, and answered on time.
+            <p className="mt-5 max-w-sm text-[15px] leading-relaxed">
+              India&apos;s AI-powered GST Notice Operating System. Notices found, explained, and answered on
+              time.
             </p>
-            <div className="space-y-2.5">
-              <a
-                href={`mailto:${COMPANY.email}`}
-                className="flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white"
-              >
+            <div className="mt-6 space-y-2.5 text-sm">
+              <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2.5 transition-colors hover:text-white">
                 <Mail className="h-4 w-4" aria-hidden />
                 {COMPANY.email}
               </a>
-              <a
-                href={`tel:${COMPANY.phoneHref}`}
-                className="flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white"
-              >
+              <a href={`tel:${COMPANY.phoneHref}`} className="flex items-center gap-2.5 transition-colors hover:text-white">
                 <Phone className="h-4 w-4" aria-hidden />
                 {COMPANY.phone}
               </a>
-              <p className="flex items-start gap-2 text-sm text-gray-400">
+              <p className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                 <span>{COMPANY.addressInline}</span>
               </p>
             </div>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex items-center gap-2">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -103,7 +92,7 @@ export function LandingFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`EffortlessInsight on ${social.label}`}
-                  className="rounded-lg border border-gray-800 p-2 text-gray-400 transition-colors hover:border-primary-500/50 hover:bg-primary-500/10 hover:text-white"
+                  className="rounded-full border border-white/10 p-2.5 transition-colors hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure-300"
                 >
                   <social.icon className="h-4 w-4" aria-hidden />
                 </a>
@@ -111,19 +100,16 @@ export function LandingFooter() {
             </div>
           </div>
 
-          {/* Link Columns */}
+          {/* Link columns */}
           {Object.entries(footerLinks).map(([key, section]) => (
             <div key={key}>
-              <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">
+              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">
                 {section.title}
               </h4>
-              <ul className="space-y-3">
+              <ul className="mt-5 space-y-3">
                 {section.links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="inline-block text-sm text-gray-400 transition-all hover:translate-x-0.5 hover:text-white"
-                    >
+                    <Link href={link.href} className="text-sm transition-colors hover:text-white">
                       {link.label}
                     </Link>
                   </li>
@@ -132,24 +118,19 @@ export function LandingFooter() {
             </div>
           ))}
         </div>
-      </div>
 
-      <div className="border-t border-gray-800">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col items-center justify-between gap-3 md:flex-row">
-            <div className="text-center md:text-left">
-              <p className="text-sm text-gray-400">
-                &copy; {new Date().getFullYear()} {COMPANY.legalName}. All rights
-                reserved.
-              </p>
-              <p className="mt-1 text-xs text-gray-500">
-                CIN {COMPANY.cin} · GSTIN {COMPANY.gstin}
-              </p>
-            </div>
-            <p className="text-xs text-gray-400">
-              Made in India · OTP-verified access · No password storage · Data hosted in India
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-sm">
+              &copy; {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
+            </p>
+            <p className="mt-1 font-mono text-[11px] text-slate-500">
+              CIN {COMPANY.cin} · GSTIN {COMPANY.gstin}
             </p>
           </div>
+          <p className="text-xs text-slate-500">
+            Made in India · OTP-verified access · No password storage · Data hosted in India
+          </p>
         </div>
       </div>
     </footer>

@@ -13,6 +13,7 @@ import {
   Bot,
 } from 'lucide-react'
 import Link from 'next/link'
+import { SectionHeader } from './section-header'
 
 /**
  * The single security section on the page: how access works (the flow),
@@ -100,78 +101,74 @@ const compliance = [
 
 export function SecuritySection() {
   return (
-    <section id="security" className="scroll-mt-header relative overflow-hidden bg-gray-950 py-14 text-white md:py-20">
-      {/* Ambient glow so the dark section feels lit, not flat */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-primary-500/5 blur-3xl"
-      />
-      <div className="container relative mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-primary-500/30 bg-primary-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-300">
-            Security
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">
-            Your tax data. Treated like tax data.
-          </h2>
-          <p className="mt-4 text-lg text-gray-400">
-            How access works, and the facts worth knowing before you connect
-            anything to your GSTIN.
-          </p>
-        </div>
+    <section id="security" className="lp-section bg-white">
+      <div className="lp-container">
+        <SectionHeader
+          eyebrow="Security"
+          title="Your tax data. Treated like tax data."
+          lead="How access works, and the facts worth knowing before you connect anything to your GSTIN."
+        />
 
         {/* Access flow */}
-        <div className="mx-auto mt-10 max-w-5xl">
-          <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] md:items-stretch">
-            {flow.map((node, i) => (
-              <div key={node.title} className="contents">
-                <div className="rounded-2xl border border-gray-800 bg-gray-900/60 p-5 text-center">
-                  <node.icon className="mx-auto h-5 w-5 text-primary-400" aria-hidden />
-                  <p className="mt-2.5 text-sm font-semibold text-white">{node.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-400">{node.sub}</p>
-                </div>
-                {i < flow.length - 1 && (
-                  <div className="hidden items-center justify-center text-gray-600 md:flex">
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </div>
-                )}
+        <ol className="mt-12 grid overflow-hidden rounded-3xl border border-line bg-paper md:mt-16 md:grid-cols-2 lg:grid-cols-4">
+          {flow.map((node, i) => (
+            <li
+              key={node.title}
+              className="relative border-b border-line p-7 last:border-b-0 md:[&:nth-last-child(-n+2)]:border-b-0 md:odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-primary-700 ring-1 ring-inset ring-line">
+                  <node.icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="font-mono text-xs text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
               </div>
-            ))}
-          </div>
-        </div>
+              <p className="mt-5 font-semibold text-ink">{node.title}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{node.sub}</p>
+              {i < flow.length - 1 && (
+                <span
+                  aria-hidden
+                  className="absolute -right-3.5 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-ink-faint lg:flex"
+                >
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
 
-        {/* Six facts */}
-        <div className="mx-auto mt-10 grid max-w-5xl gap-px overflow-hidden rounded-2xl border border-gray-800 bg-gray-800 sm:grid-cols-2 lg:grid-cols-3">
+        {/* The facts */}
+        <dl className="mt-14 grid gap-x-12 md:grid-cols-2 lg:gap-x-20">
           {facts.map((fact) => (
-            <div key={fact.title} className="group bg-gray-950 p-8 transition-colors hover:bg-gray-900/80">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-500/10 ring-1 ring-primary-500/30">
-                <fact.icon className="h-5 w-5 text-primary-400" aria-hidden />
-              </span>
-              <h3 className="mt-4 font-semibold text-white">{fact.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-400">{fact.body}</p>
+            <div key={fact.title} className="flex gap-5 border-t border-line py-6">
+              <fact.icon className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary-600" aria-hidden />
+              <div>
+                <dt className="font-semibold text-ink">{fact.title}</dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed text-ink-muted">{fact.body}</dd>
+              </div>
             </div>
           ))}
-        </div>
+        </dl>
 
         {/* Compliance posture */}
-        <div className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-2.5">
-          {compliance.map((item) => (
-            <span
-              key={item}
-              className="rounded-full border border-gray-800 bg-gray-900/60 px-4 py-1.5 text-xs font-medium text-gray-300"
-            >
-              {item}
-            </span>
-          ))}
+        <div className="flex flex-col gap-5 border-t border-line pt-8 lg:flex-row lg:items-center lg:justify-between">
+          <ul className="flex flex-wrap gap-2">
+            {compliance.map((item) => (
+              <li
+                key={item}
+                className="rounded-full bg-paper px-3.5 py-1.5 font-mono text-xs text-ink-soft ring-1 ring-inset ring-line"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-ink-muted">
+            More questions about access, encryption or disconnecting? The{' '}
+            <Link href="#faq" className="font-semibold text-primary-700 underline-offset-4 hover:underline">
+              security FAQ
+            </Link>{' '}
+            covers the details.
+          </p>
         </div>
-
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-gray-400">
-          More questions about access, encryption or disconnecting? The{' '}
-          <Link href="#faq" className="text-primary-400 underline-offset-2 hover:underline">
-            security FAQ
-          </Link>{' '}
-          covers the details.
-        </p>
       </div>
     </section>
   )

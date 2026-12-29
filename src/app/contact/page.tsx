@@ -1,3 +1,4 @@
+import { landingFonts } from '@/components/landing/fonts'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Mail, Building2, LifeBuoy, MessageSquareText } from 'lucide-react'
@@ -70,14 +71,14 @@ const topics = [
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className={`${landingFonts} min-h-screen bg-white`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
       />
       <LandingHeader />
 
-      <section className="relative overflow-hidden pt-28 pb-14 md:pt-36 md:pb-20">
+      <section className="relative overflow-hidden pt-36 pb-14 md:pt-44 md:pb-20">
         <div
           aria-hidden
           className="absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-secondary/80 to-transparent"

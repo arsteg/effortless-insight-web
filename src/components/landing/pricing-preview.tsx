@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Check, ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { SectionHeader } from './section-header'
 import { usePlans } from '@/hooks/use-billing'
 import { formatAmount } from '@/lib/api/billing'
 import type { Plan } from '@/types/billing'
@@ -61,16 +61,16 @@ function getTopFeatures(plan: Plan): string[] {
 
 function PlanCardSkeleton() {
   return (
-    <div className="animate-pulse rounded-2xl border border-gray-100 bg-white p-7 shadow-lg">
-      <div className="mx-auto mb-3 h-6 w-24 rounded bg-gray-200" />
-      <div className="mx-auto mb-6 h-4 w-36 rounded bg-gray-100" />
-      <div className="mx-auto mb-8 h-9 w-28 rounded bg-gray-200" />
+    <div className="animate-pulse rounded-2xl border border-line bg-white p-7">
+      <div className="mb-3 h-5 w-24 rounded bg-paper-deep" />
+      <div className="mb-8 h-4 w-40 rounded bg-paper" />
+      <div className="mb-8 h-9 w-28 rounded bg-paper-deep" />
       <div className="space-y-3">
         {[1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="h-4 rounded bg-gray-100" />
+          <div key={i} className="h-4 rounded bg-paper" />
         ))}
       </div>
-      <div className="mt-8 h-10 rounded-lg bg-gray-200" />
+      <div className="mt-8 h-11 rounded-full bg-paper-deep" />
     </div>
   )
 }
@@ -110,141 +110,126 @@ export function PricingPreview() {
   const cheapestWeekly = weeklyPrices.length > 0 ? Math.min(...weeklyPrices) : undefined
 
   return (
-    <section id="pricing" className="scroll-mt-header bg-gradient-to-b from-white to-gray-50 py-14 md:py-20">
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="mb-10 text-center">
-          <span className="mb-3 inline-flex items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-700">
-            Pricing
-          </span>
-          <h2 className="mb-4 text-3xl font-bold text-gray-950 md:text-4xl">
-            Costs less than one missed deadline
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-gray-600">
-            A single late reply can mean interest, penalties and weeks of
-            follow-up. Start free
-            {cheapestWeekly
-              ? `, upgrade from ${formatAmount(cheapestWeekly)}/week — pay weekly, monthly or yearly`
-              : ', upgrade when the volume does'}
-            {averageAnnualDiscount
-              ? ` (yearly saves ~${averageAnnualDiscount}%).`
-              : '.'}
-          </p>
-        </div>
+    <section id="pricing" className="lp-section bg-paper">
+      <div className="lp-container">
+        <SectionHeader
+          eyebrow="Pricing"
+          title="Costs less than one missed deadline"
+          lead={
+            <>
+              A single late reply can mean interest, penalties and weeks of follow-up. Start free
+              {cheapestWeekly
+                ? `, upgrade from ${formatAmount(cheapestWeekly)}/week. Pay weekly, monthly or yearly`
+                : ', upgrade when the volume does'}
+              {averageAnnualDiscount ? ` (yearly saves ~${averageAnnualDiscount}%).` : '.'}
+            </>
+          }
+        />
 
         {isLoading ? (
-          <div className="mx-auto mb-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 xl:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
               <PlanCardSkeleton key={i} />
             ))}
           </div>
         ) : plans && plans.length > 0 ? (
-          <div className="mx-auto mb-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 xl:grid-cols-4">
             {plans.map((plan) => {
               const monthly = plan.pricing.monthly || 0
               const isFree = monthly === 0 && !plan.contactSales
               return (
                 <div
                   key={plan.code}
-                  className={`relative flex flex-col rounded-2xl border bg-white p-7 transition-all duration-300 ${
-                    plan.isPopular
-                      ? 'border-transparent shadow-2xl ring-2 ring-primary-500 lg:scale-105'
-                      : 'border-gray-100 shadow-lg hover:-translate-y-1 hover:shadow-elevated'
+                  className={`relative flex flex-col rounded-2xl border bg-white p-7 transition-shadow duration-300 ${
+                    plan.isPopular ? 'border-ink shadow-elevated' : 'border-line hover:shadow-card'
                   }`}
                 >
                   {plan.isPopular && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-sm font-semibold text-white shadow-lg">
-                      Most Popular
-                    </div>
+                    <span className="absolute -top-3 left-7 whitespace-nowrap rounded-full bg-ink px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+                      Most popular
+                    </span>
                   )}
+                  <h3 className="font-display text-xl font-semibold tracking-[-0.015em] text-ink">
+                    {plan.displayName}
+                  </h3>
+                  <p className="mt-2 min-h-10 text-sm leading-relaxed text-ink-muted">{plan.description}</p>
 
-                  <div className="mb-6 text-center">
-                    <h3 className="mb-2 text-xl font-bold text-gray-900">{plan.displayName}</h3>
-                    <p className="mb-4 min-h-10 text-sm text-gray-500">{plan.description}</p>
-                    <div className="flex items-baseline justify-center gap-1">
-                      {plan.contactSales ? (
-                        <span className="text-3xl font-bold text-gray-900">Custom</span>
-                      ) : (
-                        <>
-                          <span className="text-3xl font-bold text-gray-900">
-                            {isFree ? 'Free' : formatAmount(monthly)}
-                          </span>
-                          {!isFree && <span className="text-gray-500">/month</span>}
-                        </>
-                      )}
-                    </div>
+                  <div className="mt-6 flex items-baseline gap-1.5">
+                    {plan.contactSales ? (
+                      <span className="font-display text-4xl font-semibold tracking-[-0.03em] text-ink">Custom</span>
+                    ) : (
+                      <>
+                        <span className="nums font-display text-4xl font-semibold tracking-[-0.03em] text-ink">
+                          {isFree ? 'Free' : formatAmount(monthly)}
+                        </span>
+                        {!isFree && <span className="text-sm text-ink-muted">/month</span>}
+                      </>
+                    )}
+                  </div>
+                  <div className="mt-1.5 min-h-5 text-xs text-ink-faint">
                     {!isFree && !plan.contactSales && plan.pricing.weekly ? (
-                      <p className="mt-1 text-xs text-gray-500">
-                        or {formatAmount(plan.pricing.weekly)}/week
-                      </p>
+                      <span>or {formatAmount(plan.pricing.weekly)}/week</span>
                     ) : null}
                     {plan.limits.additionalUsersAllowed && plan.pricing.perSeat?.monthly ? (
-                      <p className="mt-1 text-xs text-gray-500">
-                        +{formatAmount(plan.pricing.perSeat.monthly)}/user/month
-                      </p>
+                      <span>
+                        {!isFree && !plan.contactSales && plan.pricing.weekly ? ' · ' : ''}+
+                        {formatAmount(plan.pricing.perSeat.monthly)}/user/month
+                      </span>
                     ) : null}
                   </div>
 
-                  <ul className="mb-8 flex-1 space-y-3">
+                  <div className="mt-6">
+                    {plan.contactSales ? (
+                      <Link href="/contact" className="lp-btn lp-btn-secondary h-11 w-full">
+                        Contact sales
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectPlan(plan.code)}
+                        className={`lp-btn h-11 w-full ${plan.isPopular ? 'lp-btn-primary' : 'lp-btn-secondary'}`}
+                      >
+                        {isFree ? 'Start free' : plan.trialDays > 0 ? 'Start free trial' : 'Get started'}
+                      </button>
+                    )}
+                  </div>
+
+                  <ul className="mt-7 flex-1 space-y-3 border-t border-line pt-6">
                     {getTopFeatures(plan).map((feature) => (
-                      <li key={feature} className="flex items-start gap-3">
-                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-mint-100">
-                          <Check className="h-3 w-3 text-mint-600" />
-                        </div>
-                        <span className="text-sm text-gray-700">{feature}</span>
+                      <li key={feature} className="flex items-start gap-2.5 text-sm leading-snug text-ink-soft">
+                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-mint-600" aria-hidden />
+                        {feature}
                       </li>
                     ))}
                   </ul>
-
-                  {plan.contactSales ? (
-                    <Button className="w-full" variant="outline" asChild>
-                      <Link href="/contact">Contact Sales</Link>
-                    </Button>
-                  ) : (
-                    <Button
-                      className={
-                        plan.isPopular
-                          ? 'w-full bg-primary shadow-card hover:bg-primary/90'
-                          : 'w-full'
-                      }
-                      variant={plan.isPopular ? 'default' : 'outline'}
-                      onClick={() => handleSelectPlan(plan.code)}
-                    >
-                      {isFree ? 'Start Free' : plan.trialDays > 0 ? 'Start Free Trial' : 'Get Started'}
-                    </Button>
-                  )}
                 </div>
               )
             })}
           </div>
         ) : (
-          <div className="mx-auto mb-12 max-w-xl rounded-2xl border border-gray-200 bg-white p-10 text-center shadow-lg">
-            <h3 className="text-lg font-semibold text-gray-900">Plans are being set up</h3>
-            <p className="mt-2 text-gray-600">
-              Our pricing catalog isn&apos;t available right now. See the full
-              pricing page, or start a free trial and pick a plan later.
+          <div className="mt-12 max-w-xl rounded-2xl border border-line bg-white p-9">
+            <h3 className="lp-h3">Plans are being set up</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+              Our pricing catalog isn&apos;t available right now. See the full pricing page, or start a free
+              trial and pick a plan later.
             </p>
-            <div className="mt-6 flex justify-center gap-3">
-              <Button variant="outline" asChild>
-                <Link href="/pricing">View pricing</Link>
-              </Button>
-              <Button asChild>
-                <Link href="/register">Start free trial</Link>
-              </Button>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/pricing" className="lp-btn lp-btn-secondary h-11">
+                View pricing
+              </Link>
+              <Link href="/register" className="lp-btn lp-btn-primary h-11">
+                Start free trial
+              </Link>
             </div>
           </div>
         )}
 
-        {/* See All Plans Link */}
-        <div className="text-center">
-          <Link
-            href="/pricing"
-            className="inline-flex items-center gap-2 font-semibold text-primary-600 transition-colors hover:text-primary-700"
-          >
+        <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/pricing" className="lp-link group">
             See full plan comparison
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
-          <p className="mt-6 text-sm text-gray-500">
+          <p className="text-sm text-ink-muted">
             Pay by UPI, card or netbanking · GST-compliant invoices · Cancel anytime
           </p>
         </div>
