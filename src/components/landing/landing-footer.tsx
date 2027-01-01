@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Mail, MapPin, Phone, Linkedin, Twitter, Instagram, Facebook, Youtube } from 'lucide-react'
 import { COMPANY } from '@/lib/company'
+import { StoreBadges } from './store-badges'
 
 // Social accounts (real, created 2026-09-08). Entries with an empty URL in
 // COMPANY.socials (e.g. YouTube until the channel exists) are skipped.
@@ -97,6 +98,12 @@ export function LandingFooter() {
                   <social.icon className="h-4 w-4" aria-hidden />
                 </a>
               ))}
+            </div>
+            <div className="mt-8">
+              <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">
+                Get the app
+              </h4>
+              <StoreBadges variant="dark" className="mt-4" />
             </div>
           </div>
 

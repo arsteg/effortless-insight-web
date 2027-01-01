@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUp, Check, Fingerprint, MapPin, ShieldCheck, Sparkles } from 'lucide-react'
+import { StoreBadges } from './store-badges'
 
 /**
  * Hero: the promise in one line, then the product itself. The visual is the
@@ -200,6 +201,15 @@ export function Hero() {
             No credit card. No sales call. Works <span className="font-medium text-ink-soft">with</span> your CA,
             never instead of them.
           </p>
+
+          {/* Mobile apps */}
+          <div
+            className="lp-rise mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
+            style={{ animationDelay: '260ms' }}
+          >
+            <p className="text-sm font-medium text-ink-muted">Also on your phone</p>
+            <StoreBadges variant="light" className="justify-center" />
+          </div>
         </div>
 
         {/* The product */}

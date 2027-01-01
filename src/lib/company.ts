@@ -58,6 +58,15 @@ export const COMPANY = {
       process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE ||
       'https://www.youtube.com/@EffortlessInsightIN',
   },
+  /** Mobile app store listings — used by every download badge on the site. */
+  apps: {
+    android:
+      process.env.NEXT_PUBLIC_APP_ANDROID_URL ||
+      'https://play.google.com/store/apps/details?id=com.arsteg.effortlessinsightapp&pcampaignid=web_share',
+    ios:
+      process.env.NEXT_PUBLIC_APP_IOS_URL ||
+      'https://apps.apple.com/in/app/effortlessinsight/id6819149534',
+  },
   /** Public contact phone, display form. */
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE || '+91 93113 91932',
   /** Phone in tel: href form (E.164, no spaces). */

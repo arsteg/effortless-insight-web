@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { ArrowRight, Play, Smartphone } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { StoreBadges } from './store-badges'
 
 export function CTASection() {
   return (
@@ -43,34 +44,7 @@ export function CTASection() {
             {/* Mobile apps */}
             <div className="mt-10 flex flex-col items-center gap-4 border-t border-white/10 pt-8 sm:flex-row sm:justify-center">
               <p className="text-sm text-slate-300">Also on your phone</p>
-              <div className="flex flex-wrap justify-center gap-3">
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.arsteg.effortlessinsightapp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Download EffortlessInsight for Android on Google Play (opens in a new tab)"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-white transition-colors hover:border-white/35 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure-300"
-                >
-                  <Play className="h-5 w-5" fill="currentColor" aria-hidden />
-                  <span className="text-left">
-                    <span className="block text-[10px] uppercase tracking-wider text-slate-300">Get it on</span>
-                    <span className="block text-sm font-semibold leading-tight">Google Play</span>
-                  </span>
-                </a>
-                <a
-                  href="https://apps.apple.com/in/app/effortlessinsight/id6819149534"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Download EffortlessInsight for iPhone on the App Store (opens in a new tab)"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-white transition-colors hover:border-white/35 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure-300"
-                >
-                  <Smartphone className="h-5 w-5" aria-hidden />
-                  <span className="text-left">
-                    <span className="block text-[10px] uppercase tracking-wider text-slate-300">Download on the</span>
-                    <span className="block text-sm font-semibold leading-tight">App Store</span>
-                  </span>
-                </a>
-              </div>
+              <StoreBadges variant="dark" className="justify-center" />
             </div>
           </div>
         </div>
